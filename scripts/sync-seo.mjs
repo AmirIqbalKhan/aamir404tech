@@ -1,0 +1,174 @@
+import { readFileSync, writeFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
+import { parse } from "parse5";
+
+// The visible HTML is the source of truth for projects and engineering notes.
+// Update this date only when the public content changes substantially.
+const contentUpdated = "2026-12-02";
+const origin = "https://aamir404tech.vercel.app";
+const email = "aamiriqbalkhan001@gmail.com";
+const root = new URL("../", import.meta.url);
+const checkOnly = process.argv.includes("--check");
+const stale = [];
+const metadata = {
+  "index.html": {
+    path: "/",
+    title: "Aamir Iqbal | Full-Stack Developer in Swat, Pakistan",
+    description: "Aamir Iqbal builds web apps, mobile products, WordPress plugins and AI workflows in Swat, Pakistan. Explore selected projects and get in touch.",
+  },
+  "work.html": {
+    path: "/work.html",
+    title: "Web, Mobile & AI Projects | Aamir Iqbal",
+    description: "Explore 10 projects by Aamir Iqbal, including M&P Logistics, BITE, HomeFLY and ShopAsk AI: web and mobile apps, a WooCommerce plugin, demos and concepts.",
+  },
+};
+const read = (path) => readFileSync(new URL(path, root), "utf8");
+const escape = (value) => String(value).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+const absolute = (path) => new URL(path, origin).href;
+const attr = (node, key) => node.attrs?.find((a) => a.name === key)?.value;
+const hasClass = (node, name) => attr(node, "class")?.split(/\s+/).includes(name);
+function findAll(node, predicate) {
+  return [ ...(predicate(node) ? [node] : []), ...(node.childNodes ?? []).flatMap((child) => findAll(child, predicate)) ];
+}
+const find = (node, predicate) => findAll(node, predicate)[0];
+function text(node) {
+  if (!node || attr(node, "aria-hidden") === "true") return "";
+  return node.nodeName === "#text" ? node.value : (node.childNodes ?? []).map(text).join("");
+}
+const cleanText = (node) => text(node).replace(/\s+/g, " ").trim();
+const pages = Object.entries(metadata).map(([file, meta]) => {
+  const source = read(file);
+  return { file, source, dom: parse(source, { sourceCodeLocationInfo: true }), ...meta };
+});
+const home = pages[0];
+const archive = pages[1];
+const projects = findAll(archive.dom, (node) => node.tagName === "article" && hasClass(node, "project")).map((node) => ({
+  id: attr(node, "id"),
+  name: cleanText(find(node, (n) => n.tagName === "h3")),
+  description: cleanText(find(node, (n) => hasClass(n, "project-description"))),
+  category: cleanText(find(node, (n) => hasClass(n, "project-category"))),
+  image: absolute(attr(find(node, (n) => n.tagName === "img"), "src")),
+  sources: findAll(find(node, (n) => hasClass(n, "project-links")), (n) => n.tagName === "a").map((n) => ({ label: cleanText(n), url: attr(n, "href") })),
+}));
+if (projects.length !== 10 || new Set(projects.map((p) => p.id)).size !== 10) throw Error("Expected ten uniquely identified archive projects");
+const notes = findAll(home.dom, (node) => hasClass(node, "note-detail")).map((node) => ({
+  id: attr(node, "id"),
+  title: cleanText(find(node, (n) => n.tagName === "summary")),
+  body: findAll(find(node, (n) => hasClass(n, "note-body")), (n) => n.tagName === "p").map(cleanText).join("\n\n"),
+}));
+const person = {
+  "@type": "Person", "@id": `${origin}/#person`, name: "Aamir Iqbal",
+  jobTitle: "Founder and full-stack developer", url: `${origin}/`,
+  image: `${origin}/portfolio/aamir-iqbal.webp`, email,
+  sameAs: ["https://github.com/AmirIqbalKhan", "https://www.linkedin.com/in/aamir404tech/"],
+  address: { "@type": "PostalAddress", addressLocality: "Swat District", addressRegion: "Khyber Pakhtunkhwa", addressCountry: "PK" },
+  affiliation: [
+    { "@type": "Organization", name: "404 Tech" },
+    { "@type": "CollegeOrUniversity", name: "University of Engineering & Technology Peshawar" },
+  ],
+};
+const website = {
+  "@type": "WebSite", "@id": `${origin}/#website`, name: "Aamir Iqbal",
+  url: `${origin}/`, inLanguage: "en", publisher: { "@id": person["@id"] },
+};
+const projectId = (project) => `${origin}/work.html#${project.id}-project`;
+const projectUrl = (project) => `${origin}/work.html#${project.id}`;
+const creativeWork = (project) => ({
+  "@type": "CreativeWork", "@id": projectId(project), name: project.name,
+  description: project.description, genre: project.category,
+  url: projectUrl(project), image: project.image,
+  contributor: { "@id": person["@id"] },
+  citation: project.sources.map((source) => source.url),
+});
+function write(path, content) {
+  let previous;
+  try { previous = read(path); } catch { /* New generated file. */ }
+  if (previous === content) return;
+  if (checkOnly) stale.push(path);
+  else writeFileSync(new URL(path, root), content);
+}
+function shared(path, content) {
+  write(path, content);
+  write(`public/${path}`, content);
+}
+
+for (const page of pages) {
+  const isHome = page.path === "/";
+  const url = absolute(page.path);
+  const selected = isHome ? projects.filter((p) => find(page.dom, (n) => n.tagName === "article" && attr(n, "id") === p.id)) : projects;
+  if (isHome && selected.length !== 3) throw Error("Expected three featured projects");
+  const pageNode = {
+    "@type": isHome ? "ProfilePage" : "CollectionPage", "@id": `${url}#webpage`,
+    name: page.title, description: page.description, url, inLanguage: "en",
+    isPartOf: { "@id": website["@id"] }, author: { "@id": person["@id"] },
+    mainEntity: { "@id": isHome ? person["@id"] : `${url}#projects` },
+    ...(isHome ? { mentions: selected.map((p) => ({ "@id": projectId(p) })) } : { about: { "@id": person["@id"] }, breadcrumb: { "@id": `${url}#breadcrumb` } }),
+  };
+  const graph = [website, person, pageNode, ...selected.map(creativeWork)];
+  if (!isHome) graph.push({
+    "@type": "ItemList", "@id": `${url}#projects`, name: "All ten projects", numberOfItems: projects.length,
+    itemListElement: projects.map((p, i) => ({ "@type": "ListItem", position: i + 1, item: { "@id": projectId(p) } })),
+  }, {
+    "@type": "BreadcrumbList", "@id": `${url}#breadcrumb`, itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Featured work", item: `${origin}/#work` },
+      { "@type": "ListItem", position: 2, name: "All projects", item: url },
+    ],
+  });
+  const replacements = [];
+  const replaceNode = (node, value) => {
+    if (!node?.sourceCodeLocation) throw Error(`Missing SEO node in ${page.file}`);
+    replacements.push({ start: node.sourceCodeLocation.startOffset, end: node.sourceCodeLocation.endOffset, value });
+  };
+  replaceNode(find(page.dom, (n) => n.tagName === "title"), `<title>${escape(page.title)}</title>`);
+  const metas = {
+    description: page.description, "og:title": page.title, "og:description": page.description,
+    "og:url": url, "og:locale": "en_PK", "og:image:type": "image/png",
+    "twitter:title": page.title, "twitter:description": page.description,
+    "twitter:image": `${origin}/og-image.png`,
+    "twitter:image:alt": "Aamir Iqbal, full-stack developer in Swat, Pakistan",
+    robots: "index, follow, max-image-preview:large",
+  };
+  const additions = [];
+  for (const [key, value] of Object.entries(metas)) {
+    const attribute = key.startsWith("og:") ? "property" : "name";
+    const markup = `<meta ${attribute}="${key}" content="${escape(value)}" />`;
+    const node = find(page.dom, (n) => n.tagName === "meta" && attr(n, attribute) === key);
+    if (node) replaceNode(node, markup);
+    else additions.push(markup);
+  }
+  replaceNode(find(page.dom, (n) => n.tagName === "link" && attr(n, "rel") === "canonical"), `<link rel="canonical" href="${url}" />`);
+  const json = JSON.stringify({ "@context": "https://schema.org", "@graph": graph }, null, 2).replace(/</g, "\\u003c");
+  replaceNode(find(page.dom, (n) => n.tagName === "script" && attr(n, "type") === "application/ld+json"), `<script type="application/ld+json">\n${json.split("\n").map((line) => `      ${line}`).join("\n")}\n    </script>`);
+  let output = page.source;
+  for (const edit of replacements.sort((a, b) => b.start - a.start)) output = output.slice(0, edit.start) + edit.value + output.slice(edit.end);
+  if (additions.length) output = output.replace("  </head>", `    ${additions.join("\n    ")}\n  </head>`);
+  write(page.file, output);
+}
+
+shared("robots.txt", read("robots.txt"));
+
+const images = (page) => [...new Set(findAll(page.dom, (n) => n.tagName === "img" && attr(n, "src")?.startsWith("/portfolio/")).map((n) => absolute(attr(n, "src"))))];
+shared("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>
+<!-- Aamir Iqbal: canonical, indexable pages only. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+${pages.map((p) => `  <url>\n    <loc>${absolute(p.path)}</loc>\n    <lastmod>${contentUpdated}</lastmod>\n${images(p).map((image) => `    <image:image><image:loc>${escape(image)}</image:loc></image:image>`).join("\n")}\n  </url>`).join("\n")}
+</urlset>
+`);
+shared("feed.xml", `<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Aamir Iqbal — Engineering notes</title>
+    <link>${origin}/#notes</link>
+    <description>Notes on building web products, by Aamir Iqbal.</description>
+    <language>en</language>
+    <atom:link href="${origin}/feed.xml" rel="self" type="application/rss+xml" />
+${notes.map((note) => `    <item>\n      <title>${escape(note.title)}</title>\n      <link>${origin}/#${note.id}</link>\n      <guid isPermaLink="true">${origin}/#${note.id}</guid>\n      <author>${email} (Aamir Iqbal)</author>\n      <description>${escape(note.body)}</description>\n    </item>`).join("\n")}
+  </channel>
+</rss>
+`);
+const summary = `# Aamir Iqbal\n\n> ${metadata["index.html"].description}\n\nAamir founded 404 Tech while studying computer science at the University of Engineering & Technology Peshawar. The portfolio includes shipped work, demos, concepts and creative experiments; each project description states its scope.\n\n## Portfolio\n\n- [Profile and featured work](${origin}/): Biography, three featured projects, engineering notes and contact details.\n- [All ten projects](${origin}/work.html): Complete archive with public demo, source and repository links.\n\n## Projects\n\n${projects.map((p) => `- [${p.name}](${projectUrl(p)}): ${p.description}`).join("\n")}\n\n## Engineering notes\n\n- [Engineering notes](${origin}/#notes): Architecture, interfaces, AI, performance, maintenance, the TypeScript stack and collaboration.\n- [RSS feed](${origin}/feed.xml): The seven notes, with their text and permanent links.\n\n## Contact and identity\n\n- Email: ${email}\n- [GitHub](${person.sameAs[0]}): Public repositories.\n- [LinkedIn](${person.sameAs[1]}): Profile and public project announcements.\n\n## Optional\n\n- [Full text](${origin}/llms-full.txt): Portfolio descriptions, source links and engineering notes.\n`;
+shared("llms.txt", summary);
+const biography = findAll(find(home.dom, (n) => hasClass(n, "bio")), (n) => n.tagName === "p").map(cleanText).join("\n\n");
+shared("llms-full.txt", `# Aamir Iqbal — Portfolio text\n\nSource: ${origin}/\nArchive: ${origin}/work.html\nLanguage: English\n\n## Profile\n\n${biography}\n\nBased in Swat, Khyber Pakhtunkhwa, Pakistan.\nEmail: ${email}\nGitHub: ${person.sameAs[0]}\nLinkedIn: ${person.sameAs[1]}\n\n## Projects\n\n${projects.map((p) => `### ${p.name}\n\n${p.category}\n${projectUrl(p)}\n\n${p.description}\n\n${p.sources.map((s) => `- ${s.label}: ${s.url}`).join("\n")}`).join("\n\n")}\n\n## Engineering notes\n\n${notes.map((n) => `### ${n.title}\n\n${origin}/#${n.id}\n\n${n.body}`).join("\n\n")}\n`);
+if (stale.length) throw Error(`Generated SEO files are stale. Run npm run seo:sync:\n${stale.join("\n")}`);
+console.log(`${checkOnly ? "Verified" : "Synced"} SEO for ${pages.length} pages, ${projects.length} projects and ${notes.length} notes (${fileURLToPath(root)}).`);

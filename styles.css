@@ -780,3 +780,10 @@ a:focus-visible > .arrow {
     transform: none !important;
   }
 }
+
+/* Crawlable project links retain the portfolio’s typographic hierarchy. */
+.project h3 a { color: inherit; text-decoration: none; }
+.project h3 a:hover { text-decoration: underline; text-underline-offset: 0.12em; }
+.bio p a { text-decoration: underline; text-underline-offset: 0.15em; }
+.breadcrumb { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.6rem; font-size: 0.9rem; margin-bottom: 0.5rem; }
+.breadcrumb .back-link { margin: 0; }

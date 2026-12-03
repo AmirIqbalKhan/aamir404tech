@@ -5,13 +5,16 @@
   "type": "module",
   "scripts": {
     "dev": "vite --host 127.0.0.1",
-    "build": "vite build",
+    "build": "npm run seo:sync && vite build",
     "preview": "vite preview --host 127.0.0.1",
-    "test": "playwright test"
+    "test": "playwright test",
+    "seo:sync": "node scripts/sync-seo.mjs",
+    "seo:check": "node scripts/sync-seo.mjs --check"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.13.0",
     "@playwright/test": "^1.56.0",
+    "parse5": "^8.0.0",
     "vite": "^6.4.1"
   }
 }

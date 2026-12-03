@@ -1,11 +1,12 @@
 # robots.txt — https://aamir404tech.vercel.app/
-# Policy: allow search engines and citation-capable AI crawlers; block aggressive scrapers.
+# Aamir Iqbal portfolio: preserve existing crawler permissions.
 
 User-agent: *
 Allow: /
 Disallow: /vercel.json
 
-# --- AI citation crawlers: ALLOWED (power ChatGPT / Claude / Gemini / Perplexity / Siri citations) ---
+# AI search, user-fetch and model-training agents: existing access retained.
+# These agents have different purposes; permission does not guarantee citations.
 User-agent: GPTBot
 Allow: /
 
@@ -36,7 +37,7 @@ Allow: /
 User-agent: Perplexity-User
 Allow: /
 
-# --- Aggressive / low-citation-value scrapers: BLOCKED ---
+# Other crawlers: existing exclusions retained.
 User-agent: CCBot
 Disallow: /
 

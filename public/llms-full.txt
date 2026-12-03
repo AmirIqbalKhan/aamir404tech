@@ -1,34 +1,159 @@
-# Aamir Iqbal
+# Aamir Iqbal — Portfolio text
 
-Aamir Iqbal is a full-stack developer based in Swat, Pakistan. Explore his work on websites, mobile apps, WordPress products and AI workflows. He founded 404 Tech while studying computer science at the University of Engineering & Technology Peshawar.
+Source: https://aamir404tech.vercel.app/
+Archive: https://aamir404tech.vercel.app/work.html
+Language: English
 
-## Project archive
+## Profile
 
-https://aamir404tech.vercel.app/work.html
+I started building for clients while studying computer science in Peshawar.
 
-- [M&P Logistics](https://www.linkedin.com/feed/update/urn:li:activity:7533206917205094400/) — I helped redesign the logistics company’s website with clearer navigation, stronger visual hierarchy and motion throughout the experience.
-- [BITE](https://www.linkedin.com/feed/update/urn:li:activity:7532939564412276736/) — An AI-powered ordering flow that shares the menu, handles customizations and takes delivery requests in a WhatsApp chat.
-- [HomeFLY](https://apps.apple.com/dz/app/homefly-delivery/id6826359914) — I worked with Aimal Shah to launch HomeFLY, a food delivery app built for Swat.
-- [TaleemX](https://www.linkedin.com/feed/update/urn:li:activity:7518446230029623297/) — A web console and mobile app that connect school administrators, teachers, students and parents through shared attendance, timetables and assignments.
-- [ShopAsk AI](https://shopaskai-landing.vercel.app/) — A plugin that searches a store’s WooCommerce catalog in response to plain-language questions and recommends products from that catalog.
-- [WhatsApp CMS](https://www.linkedin.com/feed/update/urn:li:activity:7527887823262326784/) — An admin workflow that lets authorized staff manage site content, upload documents and search records from WhatsApp.
-- [Nexora](https://www.linkedin.com/feed/update/urn:li:activity:7524969408096526336/) — A product concept for bringing finance, inventory, HR and procurement into one system, with AI agents preparing work for human approval.
-- [HomeDrive](https://www.linkedin.com/feed/update/urn:li:activity:7520180901662699520/) — An in-development app concept for connecting riders and drivers in Swat.
-- [Midnight Koi](https://www.linkedin.com/feed/update/urn:li:activity:7532893381006544896/) — An AI-assisted visual identity experiment that explores a logo, typography, packaging and branded spaces.
-- [Code-generated video](https://www.linkedin.com/feed/update/urn:li:activity:7528936306031271936/) — A short animation made with code that walks through how a restaurant CMS turns WhatsApp chats into orders.
+I founded 404 Tech while at UET Peshawar. My work ranges from SaaS dashboards and a licensed WooCommerce plugin to offline point-of-sale prototypes for small businesses. I design the interfaces and build the software behind them.
 
-## Contact
+Based in Swat, Khyber Pakhtunkhwa, Pakistan.
+Email: aamiriqbalkhan001@gmail.com
+GitHub: https://github.com/AmirIqbalKhan
+LinkedIn: https://www.linkedin.com/in/aamir404tech/
 
-- Email: aamiriqbalkhan001@gmail.com
-- [GitHub](https://github.com/AmirIqbalKhan)
-- [LinkedIn](https://www.linkedin.com/in/aamir404tech/)
+## Projects
+
+### M&P Logistics
+
+Website redesign
+https://aamir404tech.vercel.app/work.html#mp
+
+I helped redesign the logistics company’s website with clearer navigation, stronger visual hierarchy and motion throughout the experience.
+
+- Watch the redesign: https://www.linkedin.com/feed/update/urn:li:activity:7533206917205094400/
+
+### BITE
+
+WhatsApp ordering
+https://aamir404tech.vercel.app/work.html#bite
+
+An AI-powered ordering flow that shares the menu, handles customizations and takes delivery requests in a WhatsApp chat.
+
+- Watch the demo: https://www.linkedin.com/feed/update/urn:li:activity:7532939564412276736/
+
+### HomeFLY
+
+iOS app
+https://aamir404tech.vercel.app/work.html#homefly
+
+I worked with Aimal Shah to launch HomeFLY, a food delivery app built for Swat.
+
+- App Store: https://apps.apple.com/dz/app/homefly-delivery/id6826359914
+- Launch post: https://www.linkedin.com/feed/update/urn:li:activity:7524422729555603456/
+
+### TaleemX
+
+School software
+https://aamir404tech.vercel.app/work.html#taleemx
+
+A web console and mobile app that connect school administrators, teachers, students and parents through shared attendance, timetables and assignments.
+
+- Watch the demo: https://www.linkedin.com/feed/update/urn:li:activity:7518446230029623297/
+- Repository: https://github.com/AmirIqbalKhan/TaleemX
+
+### ShopAsk AI
+
+WooCommerce plugin
+https://aamir404tech.vercel.app/work.html#shopask
+
+A plugin that searches a store’s WooCommerce catalog in response to plain-language questions and recommends products from that catalog.
+
+- Visit the site: https://shopaskai-landing.vercel.app/
+- Repository: https://github.com/AmirIqbalKhan/wc-ai-shopping-assistant
+
+### WhatsApp CMS
+
+Website management
+https://aamir404tech.vercel.app/work.html#cms
+
+An admin workflow that lets authorized staff manage site content, upload documents and search records from WhatsApp.
+
+- View the post: https://www.linkedin.com/feed/update/urn:li:activity:7527887823262326784/
+
+### Nexora
+
+ERP concept
+https://aamir404tech.vercel.app/work.html#nexora
+
+A product concept for bringing finance, inventory, HR and procurement into one system, with AI agents preparing work for human approval.
+
+- View the concept: https://www.linkedin.com/feed/update/urn:li:activity:7524969408096526336/
+
+### HomeDrive
+
+Ride app concept
+https://aamir404tech.vercel.app/work.html#homedrive
+
+An in-development app concept for connecting riders and drivers in Swat.
+
+- View the announcement: https://www.linkedin.com/feed/update/urn:li:activity:7520180901662699520/
+
+### Midnight Koi
+
+Brand exploration
+https://aamir404tech.vercel.app/work.html#brand
+
+An AI-assisted visual identity experiment that explores a logo, typography, packaging and branded spaces.
+
+- View the exploration: https://www.linkedin.com/feed/update/urn:li:activity:7532893381006544896/
+
+### Code-generated video
+
+Motion experiment
+https://aamir404tech.vercel.app/work.html#code
+
+An experiment in making a video from a prompt with open-source tools and Hy4 Flash.
+
+- Watch the experiment: https://www.linkedin.com/feed/update/urn:li:activity:7528936306031271936/
 
 ## Engineering notes
 
-Structure before screens The first pass on any project is invisible in the finished product, and it is the pass that decides everything afterwards. I map the entities — users, products, orders, posts, whatever the domain actually contains — and the relationships between them before a single screen exists. That mapping produces the data model, the API surface, the authentication boundaries, and the deployment topology. Only then do interfaces have something real to talk to. This ordering is why my projects rarely need a rewrite halfway through: the expensive decisions get made while they are still cheap to change. Skipping this pass is the most common reason a web application feels quick in a prototype and fragile in production, because every later feature has to negotiate with a structure that was never designed.
-Interfaces and waiting time Interface work is mostly the study of delays and doubts. Every screen answers three questions: what is happening, what can I do, and what did I just cause? A product that answers those in the right order feels calm even while it is doing complicated work underneath. In practice that means deliberate loading states instead of spinners that appear and vanish, form validation that explains rather than scolds, and layouts that hold their shape while data arrives. Typography carries a large share of this: a clear scale, honest spacing, and contrast that survives a phone in daylight. Motion is used as a hint of causality — a panel that slides because it came from somewhere — never as decoration that delays the next tap.
-Where AI belongs in a product Most AI features fail for product reasons rather than model reasons. A chatbot bolted onto a workflow that was already clear adds a step instead of removing one. The first question I ask is where the user is currently doing repetitive judgment by hand — sorting, drafting, summarising, checking, labelling — and whether a model can take that judgment reliably enough to be trusted with it. From there the engineering questions follow: what context does the model actually need, what happens when it is wrong, how does a person correct it without starting over, and what does each interaction cost to run. AI integration in my work is therefore mostly architecture work: retrieval boundaries, fallback paths, latency budgets, and honest affordances that make it obvious when a machine wrote something.
-Performance on real devices Performance is a design decision, not an optimisation sprint at the end. I treat Google&#39;s published Core Web Vitals thresholds as the target line: Largest Contentful Paint under 2.5 seconds, Interaction to Next Paint under 200 milliseconds, and Cumulative Layout Shift under 0.1 for the 75th percentile of real visits, as documented on web.dev . Hitting those numbers changes earlier choices — how much JavaScript ships on first load, whether images carry intrinsic dimensions, which fonts are loaded and when, and how much work happens on the server instead of in the browser. The reason to care is not the score itself. It is that a fast interface is a more forgiving interface: people tolerate complexity when the response is immediate, and they abandon a product that makes them wait to find out whether it worked.
-What happens after launch Shipping is where the useful information starts arriving. After launch I watch which paths people actually take, where they backtrack, which screens they reach and abandon, and what breaks under real data. Maintenance, for me, is not a euphemism for bug fixing: it means reading the product as evidence and then removing the parts that are not earning their place. Small regular improvements compound, and they keep a codebase honest — dependencies stay current, abstractions stay justified, and features nobody uses get deleted before they calcify into architecture. This is also the stage where documentation and machine-readable summaries matter, because both human collaborators and AI systems need a reliable description of what the product does and how it is meant to behave.
-My TypeScript stack My default environment is Next.js with React and TypeScript , because the combination keeps interface code and data contracts inside one typed system, which removes a whole class of bugs that only appear at runtime. Styling is handled with modern CSS — custom properties, grid, logical properties, and container queries — rather than a heavy runtime layer. Data lives in relational storage behind typed access layers, and deployment runs on edge platforms with preview environments so every change is reviewable before it reaches production. AI features are integrated through explicit service boundaries instead of scattered calls, so a provider can be swapped without rewriting the product. Where a project needs something different, the stack changes; the reasoning does not.
-Working with me I am based in Pakistan and work with founders, small teams, and agencies who need someone comfortable owning a product rather than a ticket. Engagements usually start with a short written brief: the problem, the users, the constraints, and what success looks like in measurable terms. From there I work in visible increments and share running builds instead of status reports, so feedback arrives while it can still change the outcome. I am open to full-time software engineering roles, freelance and contract projects, open source contributions, and creative collaborations, and I am usually most useful where a project sits between engineering, design, and product. The best way to start is a short message describing what you are building and where it is stuck.
+### Structure before screens
+
+https://aamir404tech.vercel.app/#note-architecture
+
+The first pass on any project is invisible in the finished product, and it is the pass that decides everything afterwards. I map the entities — users, products, orders, posts, whatever the domain actually contains — and the relationships between them before a single screen exists. That mapping produces the data model, the API surface, the authentication boundaries, and the deployment topology. Only then do interfaces have something real to talk to. This ordering makes the expensive decisions explicit while they are still cheap to change. Skipping this pass is the most common reason a web application feels quick in a prototype and fragile in production, because every later feature has to negotiate with a structure that was never designed.
+
+Explore TaleemX, a connected school web and mobile app.
+
+### Interfaces and waiting time
+
+https://aamir404tech.vercel.app/#note-interfaces
+
+Interface work is mostly the study of delays and doubts. Every screen answers three questions: what is happening, what can I do, and what did I just cause? A product that answers those in the right order feels calm even while it is doing complicated work underneath. In practice that means deliberate loading states instead of spinners that appear and vanish, form validation that explains rather than scolds, and layouts that hold their shape while data arrives. Typography carries a large share of this: a clear scale, honest spacing, and contrast that survives a phone in daylight. Motion is used as a hint of causality — a panel that slides because it came from somewhere — never as decoration that delays the next tap.
+
+### Where AI belongs in a product
+
+https://aamir404tech.vercel.app/#note-ai
+
+Most AI features fail for product reasons rather than model reasons. A chatbot bolted onto a workflow that was already clear adds a step instead of removing one. The first question I ask is where the user is currently doing repetitive judgment by hand — sorting, drafting, summarising, checking, labelling — and whether a model can take that judgment reliably enough to be trusted with it. From there the engineering questions follow: what context does the model actually need, what happens when it is wrong, how does a person correct it without starting over, and what does each interaction cost to run. AI integration in my work is therefore mostly architecture work: retrieval boundaries, fallback paths, latency budgets, and honest affordances that make it obvious when a machine wrote something.
+
+See BITE’s WhatsApp ordering workflow and ShopAsk AI for WooCommerce.
+
+### Performance on real devices
+
+https://aamir404tech.vercel.app/#note-performance
+
+Performance is a design decision, not an optimisation sprint at the end. I treat Google's published Core Web Vitals thresholds as the target line: Largest Contentful Paint under 2.5 seconds, Interaction to Next Paint under 200 milliseconds, and Cumulative Layout Shift under 0.1 for the 75th percentile of real visits, as documented on web.dev. Hitting those numbers changes earlier choices — how much JavaScript ships on first load, whether images carry intrinsic dimensions, which fonts are loaded and when, and how much work happens on the server instead of in the browser. The reason to care is not the score itself. It is that a fast interface is a more forgiving interface: people tolerate complexity when the response is immediate, and they abandon a product that makes them wait to find out whether it worked.
+
+### What happens after launch
+
+https://aamir404tech.vercel.app/#note-launch
+
+Shipping is where the useful information starts arriving. After launch I watch which paths people actually take, where they backtrack, which screens they reach and abandon, and what breaks under real data. Maintenance, for me, is not a euphemism for bug fixing: it means reading the product as evidence and then removing the parts that are not earning their place. Small regular improvements compound, and they keep a codebase honest — dependencies stay current, abstractions stay justified, and features nobody uses get deleted before they calcify into architecture. This is also the stage where documentation and machine-readable summaries matter, because both human collaborators and AI systems need a reliable description of what the product does and how it is meant to behave.
+
+### My TypeScript stack
+
+https://aamir404tech.vercel.app/#note-stack
+
+My default environment is Next.js with React and TypeScript, because the combination keeps interface code and data contracts inside one typed system, which removes a whole class of bugs that only appear at runtime. Styling is handled with modern CSS — custom properties, grid, logical properties, and container queries — rather than a heavy runtime layer. Data lives in relational storage behind typed access layers, and deployment runs on edge platforms with preview environments so every change is reviewable before it reaches production. AI features are integrated through explicit service boundaries instead of scattered calls, so a provider can be swapped without rewriting the product. Where a project needs something different, the stack changes; the reasoning does not.
+
+### Working with me
+
+https://aamir404tech.vercel.app/#note-collaboration
+
+I am based in Pakistan and work with founders, small teams, and agencies who need someone comfortable owning a product rather than a ticket. Engagements usually start with a short written brief: the problem, the users, the constraints, and what success looks like in measurable terms. From there I work in visible increments and share running builds instead of status reports, so feedback arrives while it can still change the outcome. I am open to full-time software engineering roles, freelance and contract projects, open source contributions, and creative collaborations, and I am usually most useful where a project sits between engineering, design, and product. The best way to start is a short message describing what you are building and where it is stuck.

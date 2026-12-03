@@ -13,11 +13,8 @@
     <meta name="site-kind" content="other" />
     <meta name="theme-color" content="#f3f1e9" />
     <meta name="author" content="Aamir Iqbal" />
-    <title>Aamir Iqbal — Full-stack developer</title>
-    <meta
-      name="description"
-      content="Aamir Iqbal is a full-stack developer based in Swat, Pakistan. Explore his work on websites, mobile apps, WordPress products and AI workflows."
-    />
+    <title>Aamir Iqbal | Full-Stack Developer in Swat, Pakistan</title>
+    <meta name="description" content="Aamir Iqbal builds web apps, mobile products, WordPress plugins and AI workflows in Swat, Pakistan. Explore selected projects and get in touch." />
     <link rel="canonical" href="https://aamir404tech.vercel.app/" />
     <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
     <link
@@ -28,11 +25,8 @@
     />
     <meta property="og:type" content="profile" />
     <meta property="og:site_name" content="Aamir Iqbal" />
-    <meta property="og:title" content="Aamir Iqbal — Full-stack developer" />
-    <meta
-      property="og:description"
-      content="Aamir Iqbal is a full-stack developer based in Swat, Pakistan. Explore his work on websites, mobile apps, WordPress products and AI workflows."
-    />
+    <meta property="og:title" content="Aamir Iqbal | Full-Stack Developer in Swat, Pakistan" />
+    <meta property="og:description" content="Aamir Iqbal builds web apps, mobile products, WordPress plugins and AI workflows in Swat, Pakistan. Explore selected projects and get in touch." />
     <meta property="og:url" content="https://aamir404tech.vercel.app/" />
     <meta
       property="og:image"
@@ -63,12 +57,23 @@
         "@context": "https://schema.org",
         "@graph": [
           {
+            "@type": "WebSite",
+            "@id": "https://aamir404tech.vercel.app/#website",
+            "name": "Aamir Iqbal",
+            "url": "https://aamir404tech.vercel.app/",
+            "inLanguage": "en",
+            "publisher": {
+              "@id": "https://aamir404tech.vercel.app/#person"
+            }
+          },
+          {
             "@type": "Person",
             "@id": "https://aamir404tech.vercel.app/#person",
             "name": "Aamir Iqbal",
             "jobTitle": "Founder and full-stack developer",
             "url": "https://aamir404tech.vercel.app/",
             "image": "https://aamir404tech.vercel.app/portfolio/aamir-iqbal.webp",
+            "email": "aamiriqbalkhan001@gmail.com",
             "sameAs": [
               "https://github.com/AmirIqbalKhan",
               "https://www.linkedin.com/in/aamir404tech/"
@@ -76,6 +81,7 @@
             "address": {
               "@type": "PostalAddress",
               "addressLocality": "Swat District",
+              "addressRegion": "Khyber Pakhtunkhwa",
               "addressCountry": "PK"
             },
             "affiliation": [
@@ -91,46 +97,88 @@
           },
           {
             "@type": "ProfilePage",
-            "name": "Aamir Iqbal — Full-stack developer",
+            "@id": "https://aamir404tech.vercel.app/#webpage",
+            "name": "Aamir Iqbal | Full-Stack Developer in Swat, Pakistan",
+            "description": "Aamir Iqbal builds web apps, mobile products, WordPress plugins and AI workflows in Swat, Pakistan. Explore selected projects and get in touch.",
             "url": "https://aamir404tech.vercel.app/",
-            "description": "Aamir Iqbal is a full-stack developer based in Swat, Pakistan. Explore his work on websites, mobile apps, WordPress products and AI workflows.",
+            "inLanguage": "en",
+            "isPartOf": {
+              "@id": "https://aamir404tech.vercel.app/#website"
+            },
+            "author": {
+              "@id": "https://aamir404tech.vercel.app/#person"
+            },
             "mainEntity": {
               "@id": "https://aamir404tech.vercel.app/#person"
-            }
+            },
+            "mentions": [
+              {
+                "@id": "https://aamir404tech.vercel.app/work.html#mp-project"
+              },
+              {
+                "@id": "https://aamir404tech.vercel.app/work.html#bite-project"
+              },
+              {
+                "@id": "https://aamir404tech.vercel.app/work.html#homefly-project"
+              }
+            ]
           },
           {
             "@type": "CreativeWork",
+            "@id": "https://aamir404tech.vercel.app/work.html#mp-project",
             "name": "M&P Logistics",
             "description": "I helped redesign the logistics company’s website with clearer navigation, stronger visual hierarchy and motion throughout the experience.",
-            "url": "https://www.linkedin.com/feed/update/urn:li:activity:7533206917205094400/",
+            "genre": "Website redesign",
+            "url": "https://aamir404tech.vercel.app/work.html#mp",
             "image": "https://aamir404tech.vercel.app/portfolio/mp.webp",
             "contributor": {
               "@id": "https://aamir404tech.vercel.app/#person"
-            }
+            },
+            "citation": [
+              "https://www.linkedin.com/feed/update/urn:li:activity:7533206917205094400/"
+            ]
           },
           {
             "@type": "CreativeWork",
+            "@id": "https://aamir404tech.vercel.app/work.html#bite-project",
             "name": "BITE",
             "description": "An AI-powered ordering flow that shares the menu, handles customizations and takes delivery requests in a WhatsApp chat.",
-            "url": "https://www.linkedin.com/feed/update/urn:li:activity:7532939564412276736/",
+            "genre": "WhatsApp ordering",
+            "url": "https://aamir404tech.vercel.app/work.html#bite",
             "image": "https://aamir404tech.vercel.app/portfolio/bite.webp",
             "contributor": {
               "@id": "https://aamir404tech.vercel.app/#person"
-            }
+            },
+            "citation": [
+              "https://www.linkedin.com/feed/update/urn:li:activity:7532939564412276736/"
+            ]
           },
           {
             "@type": "CreativeWork",
+            "@id": "https://aamir404tech.vercel.app/work.html#homefly-project",
             "name": "HomeFLY",
             "description": "I worked with Aimal Shah to launch HomeFLY, a food delivery app built for Swat.",
-            "url": "https://apps.apple.com/dz/app/homefly-delivery/id6826359914",
+            "genre": "iOS app",
+            "url": "https://aamir404tech.vercel.app/work.html#homefly",
             "image": "https://aamir404tech.vercel.app/portfolio/homefly.webp",
             "contributor": {
               "@id": "https://aamir404tech.vercel.app/#person"
-            }
+            },
+            "citation": [
+              "https://apps.apple.com/dz/app/homefly-delivery/id6826359914",
+              "https://www.linkedin.com/feed/update/urn:li:activity:7524422729555603456/"
+            ]
           }
         ]
       }
     </script>
+    <meta property="og:locale" content="en_PK" />
+    <meta property="og:image:type" content="image/png" />
+    <meta name="twitter:title" content="Aamir Iqbal | Full-Stack Developer in Swat, Pakistan" />
+    <meta name="twitter:description" content="Aamir Iqbal builds web apps, mobile products, WordPress plugins and AI workflows in Swat, Pakistan. Explore selected projects and get in touch." />
+    <meta name="twitter:image" content="https://aamir404tech.vercel.app/og-image.png" />
+    <meta name="twitter:image:alt" content="Aamir Iqbal, full-stack developer in Swat, Pakistan" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
   </head>
   <body id="top">
     <a class="skip-link" href="#main">Skip to content</a>
@@ -182,6 +230,8 @@
               <div class="project-art art-mp">
                 <img
                   src="/portfolio/mp.webp"
+                  srcset="/portfolio/mp-400.webp 400w, /portfolio/mp.webp 624w"
+                  sizes="(max-width: 900px) 90vw, (min-width: 1600px) 784px, 50vw"
                   width="624"
                   height="360"
                   alt="M&amp;P Logistics website with a red cargo container and the headline Delivering the Future."
@@ -191,7 +241,7 @@
               </div>
               <div class="project-info">
                 <p class="label project-category">Website redesign</p>
-                <h3 id="title-mp">M&amp;P Logistics</h3>
+                <h3 id="title-mp"><a href="/work.html#mp">M&amp;P Logistics</a></h3>
                 <p class="project-description">
                   I helped redesign the logistics company’s website with clearer
                   navigation, stronger visual hierarchy and motion throughout
@@ -216,13 +266,12 @@
                     width="640"
                     height="360"
                     alt="Title frame from the BITE WhatsApp ordering demo."
-                    fetchpriority="high"
                     decoding="async"
                   />
                 </div>
                 <div class="project-info">
                   <p class="label project-category">WhatsApp ordering</p>
-                  <h3 id="title-bite">BITE</h3>
+                  <h3 id="title-bite"><a href="/work.html#bite">BITE</a></h3>
                   <p class="project-description">
                     An AI-powered ordering flow that shares the menu, handles
                     customizations and takes delivery requests in a WhatsApp
@@ -247,16 +296,18 @@
                 <div class="project-art art-homefly">
                   <img
                     src="/portfolio/homefly.webp"
+                  srcset="/portfolio/homefly-160.webp 160w, /portfolio/homefly-300.webp 300w, /portfolio/homefly.webp 600w"
+                  sizes="(max-width: 720px) 125px, (max-width: 900px) 100px, 150px"
                     width="600"
                     height="1304"
                     alt="The HomeFLY Delivery app showing nearby restaurants and food categories."
-                    fetchpriority="high"
+                    loading="lazy"
                     decoding="async"
                   />
                 </div>
                 <div class="project-info">
                   <p class="label project-category">iOS app</p>
-                  <h3 id="title-homefly">HomeFLY</h3>
+                  <h3 id="title-homefly"><a href="/work.html#homefly">HomeFLY</a></h3>
                   <p class="project-description">
                     I worked with Aimal Shah to launch HomeFLY, a food delivery
                     app built for Swat.
@@ -299,7 +350,7 @@
             </p>
             <p>
               I founded 404 Tech while at UET Peshawar. My work ranges from SaaS
-              dashboards and a licensed WooCommerce plugin to offline
+              dashboards and a licensed <a href="/work.html#shopask">WooCommerce plugin</a> to offline
               point-of-sale prototypes for small businesses. I design the
               interfaces and build the software behind them.
             </p>
@@ -352,13 +403,13 @@
                   mapping produces the data model, the API surface, the
                   authentication boundaries, and the deployment topology. Only
                   then do interfaces have something real to talk to. This
-                  ordering is why my projects rarely need a rewrite halfway
-                  through: the expensive decisions get made while they are still
-                  cheap to change. Skipping this pass is the most common reason
+                  ordering makes the expensive decisions explicit while they
+                  are still cheap to change. Skipping this pass is the most common reason
                   a web application feels quick in a prototype and fragile in
                   production, because every later feature has to negotiate with
                   a structure that was never designed.
                 </p>
+                <p>Explore <a href="/work.html#taleemx">TaleemX, a connected school web and mobile app</a>.</p>
               </div>
             </details>
             <details id="note-interfaces" class="note-detail">
@@ -409,6 +460,7 @@
                   honest affordances that make it obvious when a machine wrote
                   something.
                 </p>
+                <p>See <a href="/work.html#bite">BITE’s WhatsApp ordering workflow</a> and <a href="/work.html#shopask">ShopAsk AI for WooCommerce</a>.</p>
               </div>
             </details>
             <details id="note-performance" class="note-detail">
