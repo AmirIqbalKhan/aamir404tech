@@ -1,5 +1,6 @@
 import { defineConfig } from "vite";
 import { readFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
 
 const hosting = JSON.parse(
   readFileSync(new URL("./vercel.json", import.meta.url), "utf8"),
@@ -10,5 +11,13 @@ const headers = Object.fromEntries(
 
 export default defineConfig({
   preview: { headers },
-  build: { target: "es2022" },
+  build: {
+    target: "es2022",
+    rollupOptions: {
+      input: {
+        home: fileURLToPath(new URL("./index.html", import.meta.url)),
+        work: fileURLToPath(new URL("./work.html", import.meta.url)),
+      },
+    },
+  },
 });

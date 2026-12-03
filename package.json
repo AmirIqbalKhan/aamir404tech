@@ -1,5 +1,5 @@
 {
-  "name": "404-tech-studio",
+  "name": "aamir-iqbal-portfolio",
   "version": "1.0.0",
   "private": true,
   "type": "module",
@@ -8,9 +8,6 @@
     "build": "vite build",
     "preview": "vite preview --host 127.0.0.1",
     "test": "playwright test"
-  },
-  "dependencies": {
-    "shaders": "4.0.4"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.13.0",
