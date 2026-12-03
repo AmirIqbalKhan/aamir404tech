@@ -6,9 +6,10 @@ December 2, 2026. The 90-day plan’s immediate setup and content work has been 
 
 - Google Search Console ownership verified using the HTML tag on the homepage.
 - Bing Webmaster Tools property added manually and ownership verified using its HTML tag.
-- Canonical `sitemap.xml` submitted to both services. Google reported Success for the initial two-page sitemap; Bing accepted it for processing.
+- Canonical `sitemap.xml` submitted to both services and resubmitted after the four new pages were deployed. Google reported **Success with six discovered pages**. Bing accepted the sitemap for processing and still displayed its earlier two-URL discovery count at the final check.
+- All six canonical page URLs were also submitted directly through Bing's URL Submission tool. Its confirmation table showed six submitted URLs.
 - Google’s three-month performance report was exported to CSV. The local export is kept in ignored `qa/growth/baseline/`, with queries, pages, countries, devices and daily totals. This data is not part of the public site or repository.
-- The existing Search Console overview showed one indexed and one non-indexed URL, with no experience data available. These are pre-expansion counts, not an indexing result for the four new pages.
+- Google URL Inspection confirmed the homepage is indexed. The archive is **Discovered — currently not indexed**, with the canonical sitemap listed as its discovery source. A manual archive indexing request returned **Quota Exceeded**; it can be retried after Google's daily quota resets. Sitemap discovery is confirmed, but indexing of the new pages is not yet confirmed.
 
 The report includes a clicked historical route, `/work/madzvisa`, that returned 404. It now permanently redirects to the current project archive. The archive still contains the ten projects selected for this version of the portfolio.
 
@@ -45,7 +46,7 @@ The next content candidates are a TaleemX case study and a deeper WhatsApp CMS a
 
 | Check | Next useful evidence | Action |
 | --- | --- | --- |
-| Indexing | Google/Bing finish fetching the expanded sitemap | Inspect the new canonical URLs and address concrete crawl errors |
+| Indexing | Search engines crawl the six discovered/submitted URLs | Retry the archive request after the daily quota resets, inspect new canonical URLs and address concrete crawl errors |
 | Search response | A complete 28-day period after publication | Compare clicks, impressions, queries and page discovery against the saved baseline |
 | Enquiries | Actual incoming messages | Record source and whether the enquiry fits the work offered |
 | Translation demand | A meaningful query/audience sample and translation content | Decide whether language-specific pages would help visitors |
@@ -55,4 +56,10 @@ No future traffic, ranking, conversion or indexing result has been filled in. No
 
 ## Validation
 
-The production build and generation checks pass. The expanded browser suite covers responsive story layouts, the article without JavaScript, all internal links and assets, canonical/graph integrity, six-page sitemap coverage, the eight-item feed and automated accessibility checks. Final production and search-submission outcomes are recorded after deployment.
+- `npm run build`, `npm run seo:check` and `git diff --check` passed.
+- All **25 Playwright tests passed**, covering responsive story layouts, the article without JavaScript, internal links and assets, canonical/graph integrity, six-page sitemap coverage, the eight-item feed and automated accessibility checks. The focused three-test SEO suite passed again after the final citation and image-alt edits.
+- Desktop M&P and mobile HomeFLY/article screenshots were inspected. No clipping, overlap or horizontal overflow was observed.
+- Production deployment `1380000` succeeded. All six canonical pages returned HTTP 200 with the expected title, H1 and self-canonical. `/work/madzvisa` returned a permanent 308 redirect to `/work.html`; the live sitemap contained exactly six URLs.
+- One live Lighthouse 12.8.2 mobile simulated run on the technical article scored **93 performance, 100 accessibility, 100 best practices and 100 SEO**, with LCP **1.8 s**, CLS **0** and total blocking time **300 ms**. No run warnings were reported. This is a lab observation, not field Core Web Vitals or a ranking result.
+
+Private production checks, Lighthouse output, screenshots and the performance baseline are saved under ignored `qa/growth/`. The search-console outcomes above were verified in the authenticated service interfaces after deployment.
