@@ -18,4 +18,8 @@ Keep three featured projects on the homepage and ten in the archive. Project IDs
 
 The canonical host is `https://aamir404tech.vercel.app`. Vercel redirects `/index.html` to `/` and the `/work` aliases to `/work.html`. Hashed build assets are cached immutably; unversioned motion modules revalidate. Preview tests cover content and security headers; production redirect behavior must be checked after deployment.
 
-See [SEO-REPORT.md](./SEO-REPORT.md) for the audit, all 13 SEO skill assessments, measurements and the next 90 days of priorities.
+The three project stories and the WooCommerce engineering article are authored in `content/stories.mjs`. `scripts/render-stories.mjs` supplies their shared layout; `seo:sync` renders the final HTML and all six pages’ metadata together. Edit that source rather than the generated files in `projects/` and `notes/`. `seo:check` also detects changes to story content that have not been regenerated.
+
+Google and Bing ownership tags are included in the homepage through `scripts/sync-seo.mjs`; keep them in place. The sitemap is submitted to both services. The retired `/work/madzvisa` URL redirects to the current archive so visitors from historical links have a useful destination.
+
+See [SEO-REPORT.md](./SEO-REPORT.md) for the original audit and [SEO-IMPLEMENTATION.md](./SEO-IMPLEMENTATION.md) for execution of the 90-day plan. Search Console exports and enquiry records belong in ignored `qa/growth/`, not in the public repository.

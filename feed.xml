@@ -7,6 +7,61 @@
     <language>en</language>
     <atom:link href="https://aamir404tech.vercel.app/feed.xml" rel="self" type="application/rss+xml" />
     <item>
+      <title>Keeping AI recommendations inside the catalog</title>
+      <link>https://aamir404tech.vercel.app/notes/woocommerce-ai-product-search.html</link>
+      <guid isPermaLink="true">https://aamir404tech.vercel.app/notes/woocommerce-ai-product-search.html</guid>
+      <author>aamiriqbalkhan001@gmail.com (Aamir Iqbal)</author>
+      <description>Separate search from the answer
+
+The repository currently calls the plugin Virelo; the portfolio lists the project as ShopAsk AI. This walkthrough follows the implementation at commit a98f85f.
+
+The central design choice is to give the model a candidate set. The language model can help explain those choices, while WooCommerce remains the source of product identifiers, prices, links and availability.
+
+RetrieveFilter and rank indexed catalog products.
+
+ExplainGive the model candidates and conversation context.
+
+ValidateCheck IDs and build live product cards.
+
+Build an index that follows the catalog
+
+The indexer checks publication status, password protection and catalog visibility before including a product. The hook layer responds to product, variation and stock updates, and queues background work. A stock update has a separate path from a full product reindex.
+
+This separation keeps routine catalog edits from needing the same work every time. It also introduces a trade-off: background processing can lag behind the store. Monitoring that queue matters because retrieval can only work with the index it has.
+
+Reduce the search space before ranking
+
+In the retrieval implementation, SQL narrows candidates by stock status and available constraints such as budget, color and category. FULLTEXT matching is used where possible; a bounded metadata fallback supplements a small result set.
+
+Candidate vectors are compared with the query using cosine similarity. A configurable threshold and result limit determine which candidates reach the agent. This bounds the work inside WordPress, but relevant products outside that candidate pool cannot be recovered by the answer model.
+
+An illustrative request such as “a blue jacket under 80” has several parts. Price is a constraint; color is an attribute; the words also guide retrieval. This is why a conversational search feature needs more than one similarity score.
+
+Validate the returned product IDs
+
+The agent receives a candidate payload and an allowed-ID map. After the response is parsed, recommendations outside that map are discarded. The remaining IDs are looked up again through WooCommerce, and the product cards use live names, prices, URLs and stock data.
+
+Purchasability and supported product types determine whether a card can offer an add-to-cart action. The model is therefore not the source of the card’s price or destination.
+
+This check has a precise limit: it constrains the product cards. The free-form reply and the explanation of why an item matches are still model-generated text. Valid IDs alone do not prove that every sentence is accurate.
+
+Make uncertainty and cost visible
+
+When retrieval produces no candidates, the agent returns a no-match response and asks about broadening the search. Provider errors take a separate error path. A product should make those states distinguishable so a customer knows whether to change the request or retry later.
+
+The REST handler checks a WordPress nonce for storefront queries, applies rate limits and bounds query length. A nonce is a request check, not proof that a shopper is a trusted administrator.
+
+The local embedding option uses token and character-bigram hashing. It reduces dependence on an external embedding service, with a different matching behavior from a learned semantic embedding. Catalog and query vectors need compatible representations; changing the embedding setup calls for a reindex.
+
+Test the boundaries before adding more conversation
+
+The checks I would prioritize are a fabricated product ID in a model response, a product hidden after indexing, stock changing between retrieval and rendering, an impossible budget, and a provider timeout. Each exercises a different boundary in the flow.
+
+For retrieval quality, I would use a small set of real store queries with expected products, then inspect misses before tuning thresholds. For product quality, I would review no-match searches and useful product clicks. These are evaluation suggestions, not benchmark results from a production store.
+
+The lesson is practical: let the model explain a constrained set of choices, and let application code decide which store records can become interactive product cards.</description>
+    </item>
+    <item>
       <title>Structure before screens</title>
       <link>https://aamir404tech.vercel.app/#note-architecture</link>
       <guid isPermaLink="true">https://aamir404tech.vercel.app/#note-architecture</guid>

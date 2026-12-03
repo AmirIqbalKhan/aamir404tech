@@ -2,6 +2,8 @@
 
 Reviewed December 2, 2026 (America/Los_Angeles). Scope: the public [homepage](https://aamir404tech.vercel.app/) and [ten-project archive](https://aamir404tech.vercel.app/work.html). Baseline deployment: `14d33b7`.
 
+**Follow-up:** the 90-day plan has since been executed for the work possible immediately. See [SEO-IMPLEMENTATION.md](./SEO-IMPLEMENTATION.md) for verified search ownership, sitemap submission, the four new content pages and measurement status. The two-page audit below records the earlier baseline.
+
 The portfolio now presents a consistent personal identity, crawlable project relationships, complete page-specific sharing metadata and responsive artwork. Three featured projects and all ten archive entries are preserved. Every installed SEO skill was applied through implementation or a documented applicability assessment below.
 
 ## 1. seo — overall approach

@@ -11,9 +11,9 @@ Aamir founded 404 Tech while studying computer science at the University of Engi
 
 ## Projects
 
-- [M&P Logistics](https://aamir404tech.vercel.app/work.html#mp): I helped redesign the logistics company’s website with clearer navigation, stronger visual hierarchy and motion throughout the experience.
-- [BITE](https://aamir404tech.vercel.app/work.html#bite): An AI-powered ordering flow that shares the menu, handles customizations and takes delivery requests in a WhatsApp chat.
-- [HomeFLY](https://aamir404tech.vercel.app/work.html#homefly): I worked with Aimal Shah to launch HomeFLY, a food delivery app built for Swat.
+- [M&P Logistics](https://aamir404tech.vercel.app/projects/mp-logistics.html): I helped redesign the logistics company’s website with clearer navigation, stronger visual hierarchy and motion throughout the experience.
+- [BITE](https://aamir404tech.vercel.app/projects/bite-whatsapp-ordering.html): An AI-powered ordering flow that shares the menu, handles customizations and takes delivery requests in a WhatsApp chat.
+- [HomeFLY](https://aamir404tech.vercel.app/projects/homefly-delivery.html): I worked with Aimal Shah to launch HomeFLY, a food delivery app built for Swat.
 - [TaleemX](https://aamir404tech.vercel.app/work.html#taleemx): A web console and mobile app that connect school administrators, teachers, students and parents through shared attendance, timetables and assignments.
 - [ShopAsk AI](https://aamir404tech.vercel.app/work.html#shopask): A plugin that searches a store’s WooCommerce catalog in response to plain-language questions and recommends products from that catalog.
 - [WhatsApp CMS](https://aamir404tech.vercel.app/work.html#cms): An admin workflow that lets authorized staff manage site content, upload documents and search records from WhatsApp.
@@ -22,10 +22,17 @@ Aamir founded 404 Tech while studying computer science at the University of Engi
 - [Midnight Koi](https://aamir404tech.vercel.app/work.html#brand): An AI-assisted visual identity experiment that explores a logo, typography, packaging and branded spaces.
 - [Code-generated video](https://aamir404tech.vercel.app/work.html#code): An experiment in making a video from a prompt with open-source tools and Hy4 Flash.
 
+## Project stories and technical writing
+
+- [M&P Logistics](https://aamir404tech.vercel.app/projects/mp-logistics.html): Aamir Iqbal’s contribution to the M&P Logistics website redesign: clearer navigation, stronger visual hierarchy and motion, with the public walkthrough.
+- [BITE](https://aamir404tech.vercel.app/projects/bite-whatsapp-ordering.html): How Aamir Iqbal built a conversational ordering experience for BITE, covering menus, item customization, size confirmation and delivery requests in WhatsApp.
+- [HomeFLY](https://aamir404tech.vercel.app/projects/homefly-delivery.html): HomeFLY is an iPhone food delivery app for Swat. Aamir Iqbal shares the product flow and launch collaboration with Aimal Shah, with App Store evidence.
+- [Keeping AI recommendations inside the catalog](https://aamir404tech.vercel.app/notes/woocommerce-ai-product-search.html): A code walkthrough of ShopAsk AI’s WooCommerce product search: catalog indexing, hybrid retrieval, allowed product IDs, live product cards and trade-offs.
+
 ## Engineering notes
 
 - [Engineering notes](https://aamir404tech.vercel.app/#notes): Architecture, interfaces, AI, performance, maintenance, the TypeScript stack and collaboration.
-- [RSS feed](https://aamir404tech.vercel.app/feed.xml): The seven notes, with their text and permanent links.
+- [RSS feed](https://aamir404tech.vercel.app/feed.xml): The technical article and seven notes, with text and permanent links.
 
 ## Contact and identity
 

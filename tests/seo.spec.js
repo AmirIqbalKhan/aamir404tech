@@ -2,6 +2,7 @@ import { test, expect } from "@playwright/test";
 import { parse } from "parse5";
 
 const origin = "https://aamir404tech.vercel.app";
+const routes = ["/", "/work.html", "/projects/mp-logistics.html", "/projects/bite-whatsapp-ordering.html", "/projects/homefly-delivery.html", "/notes/woocommerce-ai-product-search.html"];
 const attr = (node, name) => node.attrs?.find((a) => a.name === name)?.value;
 const all = (node, predicate) => [
   ...(predicate(node) ? [node] : []),
@@ -14,10 +15,12 @@ const meta = (dom, key) => attr(first(dom, (n) => n.tagName === "meta" && (attr(
 test("initial HTML connects canonical pages, identity and all ten projects", async ({ request }) => {
   const titles = [];
   const descriptions = [];
-  for (const path of ["/", "/work.html"]) {
+  for (const path of routes) {
     const response = await request.get(path);
     expect(response.status()).toBe(200);
-    const dom = parse(await response.text());
+    const errors = [];
+    const dom = parse(await response.text(), {onParseError: error => errors.push(error.code)});
+    expect(errors).toEqual([]);
     const canonicals = all(dom, (n) => n.tagName === "link" && attr(n, "rel") === "canonical");
     expect(canonicals).toHaveLength(1);
     expect(attr(canonicals[0], "href")).toBe(origin + path);
@@ -43,32 +46,42 @@ test("initial HTML connects canonical pages, identity and all ten projects", asy
     expect(graph.find((n) => n["@type"] === "WebSite").name).toBe("Aamir Iqbal");
     expect(graph.find((n) => n["@type"] === "Person").alumniOf).toBeUndefined();
     const works = graph.filter((n) => n["@type"] === "CreativeWork");
-    expect(works).toHaveLength(path === "/" ? 3 : 10);
+    expect(works).toHaveLength(path === "/" ? 3 : path === "/work.html" ? 10 : 1);
     if (path === "/work.html") {
       const list = graph.find((n) => n["@type"] === "ItemList");
       expect(list.numberOfItems).toBe(10);
       expect(list.itemListElement.map((n) => n.position)).toEqual([1,2,3,4,5,6,7,8,9,10]);
       for (const work of works) {
-        const anchor = new URL(work.url).hash.slice(1);
+        const anchor = new URL(work["@id"]).hash.slice(1).replace(/-project$/, "");
         const article = first(dom, (n) => n.tagName === "article" && attr(n, "id") === anchor);
         expect(article).toBeTruthy();
         expect(text(first(article, (n) => n.tagName === "h3"))).toBe(work.name);
         expect(work.citation.every((url) => /^https:\/\//.test(url))).toBe(true);
       }
     }
-    const lead = first(dom, (n) => n.tagName === "img" && attr(n, "src") === "/portfolio/mp.webp");
+    const lead = first(dom, (n) => n.tagName === "img" && attr(n, "fetchpriority") === "high");
     expect(attr(lead, "loading")).not.toBe("lazy");
     expect(attr(lead, "fetchpriority")).toBe("high");
     expect(all(dom, (n) => n.tagName === "img" && attr(n, "fetchpriority") === "high")).toHaveLength(1);
+    if (path.startsWith("/notes/")) {
+      const article = graph.find((n) => n["@type"] === "TechArticle");
+      expect(article.headline).toBe(text(first(dom, n => n.tagName === "h1")));
+      expect(article.author["@id"]).toBe(origin + "/#person");
+      expect(article.citation.length).toBeGreaterThan(3);
+    }
+    if (path === "/") {
+      expect(meta(dom,"google-site-verification")).toBeTruthy();
+      expect(meta(dom,"msvalidate.01")).toBeTruthy();
+    }
   }
-  expect(new Set(titles).size).toBe(2);
-  expect(new Set(descriptions).size).toBe(2);
+  expect(new Set(titles).size).toBe(6);
+  expect(new Set(descriptions).size).toBe(6);
 });
 
 test("internal links, project anchors and responsive image candidates resolve", async ({ request }) => {
   const documents = new Map();
   const assets = new Set();
-  for (const path of ["/", "/work.html"]) {
+  for (const path of routes) {
     documents.set(path, parse(await (await request.get(path)).text()));
   }
   for (const [path, dom] of documents) {
@@ -112,12 +125,14 @@ test("sitemap and RSS are valid XML with canonical URLs and useful note content"
     };
   }, { sitemap, feed });
   expect(result.errors).toBe(0);
-  expect(result.urls).toEqual([origin + "/", origin + "/work.html"]);
-  expect(result.images).toHaveLength(14);
+  expect(result.urls).toEqual(routes.map(path=>origin+path));
+  expect(result.images).toHaveLength(18);
   for (const image of new Set(result.images)) expect((await request.get(new URL(image).pathname)).status()).toBe(200);
-  expect(result.notes).toHaveLength(7);
+  expect(result.notes).toHaveLength(8);
   for (const note of result.notes) {
-    const section = page.locator(new URL(note.link).hash);
-    expect(note.body.replace(/\s+/g, " ")).toBe((await section.locator(".note-body").textContent()).replace(/\s+/g, " ").trim());
+    const url = new URL(note.link);
+    await page.goto(url.pathname);
+    const content = url.hash ? await page.locator(url.hash).locator(".note-body").textContent() : (await page.locator(".story-body h2, .story-body p, .story-body li").allTextContents()).join(" ");
+    expect(note.body.replace(/\s+/g, " ")).toBe(content.replace(/\s+/g, " ").trim());
   }
 });

@@ -23,4 +23,24 @@
     <image:image><image:loc>https://aamir404tech.vercel.app/portfolio/brand.webp</image:loc></image:image>
     <image:image><image:loc>https://aamir404tech.vercel.app/portfolio/code.webp</image:loc></image:image>
   </url>
+  <url>
+    <loc>https://aamir404tech.vercel.app/projects/mp-logistics.html</loc>
+    <lastmod>2026-12-02</lastmod>
+    <image:image><image:loc>https://aamir404tech.vercel.app/portfolio/mp.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://aamir404tech.vercel.app/projects/bite-whatsapp-ordering.html</loc>
+    <lastmod>2026-12-02</lastmod>
+    <image:image><image:loc>https://aamir404tech.vercel.app/portfolio/bite.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://aamir404tech.vercel.app/projects/homefly-delivery.html</loc>
+    <lastmod>2026-12-02</lastmod>
+    <image:image><image:loc>https://aamir404tech.vercel.app/portfolio/homefly.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://aamir404tech.vercel.app/notes/woocommerce-ai-product-search.html</loc>
+    <lastmod>2026-12-02</lastmod>
+    <image:image><image:loc>https://aamir404tech.vercel.app/portfolio/shopask.webp</image:loc></image:image>
+  </url>
 </urlset>

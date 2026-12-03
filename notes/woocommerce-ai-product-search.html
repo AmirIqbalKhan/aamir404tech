@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="en" data-motion>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="page-type" content="service" />
+    <meta name="site-kind" content="other" />
+    <meta name="theme-color" content="#f3f1e9" />
+    <meta name="author" content="Aamir Iqbal" />
+    <title>Grounded WooCommerce AI Product Search | Aamir Iqbal</title>
+    <meta name="description" content="A code walkthrough of ShopAsk AI’s WooCommerce product search: catalog indexing, hybrid retrieval, allowed product IDs, live product cards and trade-offs." />
+    <link rel="canonical" href="https://aamir404tech.vercel.app/notes/woocommerce-ai-product-search.html" />
+    <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
+    <link
+      rel="alternate"
+      type="application/rss+xml"
+      title="Aamir Iqbal’s engineering notes"
+      href="/feed.xml"
+    />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Aamir Iqbal" />
+    <meta property="og:title" content="Grounded WooCommerce AI Product Search | Aamir Iqbal" />
+    <meta property="og:description" content="A code walkthrough of ShopAsk AI’s WooCommerce product search: catalog indexing, hybrid retrieval, allowed product IDs, live product cards and trade-offs." />
+    <meta property="og:url" content="https://aamir404tech.vercel.app/notes/woocommerce-ai-product-search.html" />
+    <meta
+      property="og:image"
+      content="https://aamir404tech.vercel.app/og-image.png"
+    />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="675" />
+    <meta
+      property="og:image:alt"
+      content="Aamir Iqbal, full-stack developer in Swat, Pakistan"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link
+      rel="preload"
+      href="/fonts/bricolage-grotesque.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="/assets/motion/motion.css" />
+    <link rel="stylesheet" href="/assets/moments/picture-develops/moment.css" />
+    <link rel="stylesheet" href="/styles.css" />
+    <script src="/entrance.js"></script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://aamir404tech.vercel.app/#website",
+            "name": "Aamir Iqbal",
+            "url": "https://aamir404tech.vercel.app/",
+            "inLanguage": "en",
+            "publisher": {
+              "@id": "https://aamir404tech.vercel.app/#person"
+            }
+          },
+          {
+            "@type": "Person",
+            "@id": "https://aamir404tech.vercel.app/#person",
+            "name": "Aamir Iqbal",
+            "jobTitle": "Founder and full-stack developer",
+            "url": "https://aamir404tech.vercel.app/",
+            "image": "https://aamir404tech.vercel.app/portfolio/aamir-iqbal.webp",
+            "email": "aamiriqbalkhan001@gmail.com",
+            "sameAs": [
+              "https://github.com/AmirIqbalKhan",
+              "https://www.linkedin.com/in/aamir404tech/"
+            ],
+            "address": {
+              "@type": "PostalAddress",
+              "addressLocality": "Swat District",
+              "addressRegion": "Khyber Pakhtunkhwa",
+              "addressCountry": "PK"
+            },
+            "affiliation": [
+              {
+                "@type": "Organization",
+                "name": "404 Tech"
+              },
+              {
+                "@type": "CollegeOrUniversity",
+                "name": "University of Engineering & Technology Peshawar"
+              }
+            ]
+          },
+          {
+            "@type": "WebPage",
+            "@id": "https://aamir404tech.vercel.app/notes/woocommerce-ai-product-search.html#webpage",
+            "name": "Grounded WooCommerce AI Product Search | Aamir Iqbal",
+            "description": "A code walkthrough of ShopAsk AI’s WooCommerce product search: catalog indexing, hybrid retrieval, allowed product IDs, live product cards and trade-offs.",
+            "url": "https://aamir404tech.vercel.app/notes/woocommerce-ai-product-search.html",
+            "inLanguage": "en",
+            "isPartOf": {
+              "@id": "https://aamir404tech.vercel.app/#website"
+            },
+            "author": {
+              "@id": "https://aamir404tech.vercel.app/#person"
+            },
+            "mainEntity": {
+              "@id": "https://aamir404tech.vercel.app/notes/woocommerce-ai-product-search.html#article"
+            },
+            "about": {
+              "@id": "https://aamir404tech.vercel.app/#person"
+            },
+            "breadcrumb": {
+              "@id": "https://aamir404tech.vercel.app/notes/woocommerce-ai-product-search.html#breadcrumb"
+            }
+          },
+          {
+            "@type": "CreativeWork",
+            "@id": "https://aamir404tech.vercel.app/work.html#shopask-project",
+            "name": "ShopAsk AI",
+            "description": "A plugin that searches a store’s WooCommerce catalog in response to plain-language questions and recommends products from that catalog.",
+            "genre": "WooCommerce plugin",
+            "url": "https://aamir404tech.vercel.app/work.html#shopask",
+            "image": "https://aamir404tech.vercel.app/portfolio/shopask.webp",
+            "contributor": {
+              "@id": "https://aamir404tech.vercel.app/#person"
+            },
+            "citation": [
+              "https://shopaskai-landing.vercel.app/",
+              "https://github.com/AmirIqbalKhan/wc-ai-shopping-assistant"
+            ]
+          },
+          {
+            "@type": "BreadcrumbList",
+            "@id": "https://aamir404tech.vercel.app/notes/woocommerce-ai-product-search.html#breadcrumb",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Aamir Iqbal",
+                "item": "https://aamir404tech.vercel.app/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Engineering notes",
+                "item": "https://aamir404tech.vercel.app/#notes"
+              },
+              {
+                "@type": "ListItem",
+                "position": 3,
+                "name": "Catalog search",
+                "item": "https://aamir404tech.vercel.app/notes/woocommerce-ai-product-search.html"
+              }
+            ]
+          },
+          {
+            "@type": "TechArticle",
+            "@id": "https://aamir404tech.vercel.app/notes/woocommerce-ai-product-search.html#article",
+            "headline": "Keeping AI recommendations inside the catalog",
+            "description": "A code walkthrough of ShopAsk AI’s WooCommerce product search: catalog indexing, hybrid retrieval, allowed product IDs, live product cards and trade-offs.",
+            "url": "https://aamir404tech.vercel.app/notes/woocommerce-ai-product-search.html",
+            "inLanguage": "en",
+            "datePublished": "2026-12-02",
+            "dateModified": "2026-12-02",
+            "author": {
+              "@id": "https://aamir404tech.vercel.app/#person"
+            },
+            "publisher": {
+              "@id": "https://aamir404tech.vercel.app/#person"
+            },
+            "mainEntityOfPage": {
+              "@id": "https://aamir404tech.vercel.app/notes/woocommerce-ai-product-search.html#webpage"
+            },
+            "about": {
+              "@id": "https://aamir404tech.vercel.app/work.html#shopask-project"
+            },
+            "image": "https://aamir404tech.vercel.app/portfolio/shopask.webp",
+            "citation": [
+              "https://github.com/AmirIqbalKhan/wc-ai-shopping-assistant/tree/a98f85fe1f6f56b454636077fb75474fb65f8d96",
+              "https://github.com/AmirIqbalKhan/wc-ai-shopping-assistant/blob/a98f85fe1f6f56b454636077fb75474fb65f8d96/includes/class-indexer.php",
+              "https://github.com/AmirIqbalKhan/wc-ai-shopping-assistant/blob/a98f85fe1f6f56b454636077fb75474fb65f8d96/includes/class-hooks.php",
+              "https://github.com/AmirIqbalKhan/wc-ai-shopping-assistant/blob/a98f85fe1f6f56b454636077fb75474fb65f8d96/includes/class-retrieval.php",
+              "https://github.com/AmirIqbalKhan/wc-ai-shopping-assistant/blob/a98f85fe1f6f56b454636077fb75474fb65f8d96/includes/class-agent.php",
+              "https://github.com/AmirIqbalKhan/wc-ai-shopping-assistant/blob/a98f85fe1f6f56b454636077fb75474fb65f8d96/includes/class-rest.php",
+              "https://github.com/AmirIqbalKhan/wc-ai-shopping-assistant/blob/a98f85fe1f6f56b454636077fb75474fb65f8d96/includes/class-local-embeddings.php"
+            ]
+          }
+        ]
+      }
+    </script>
+    <meta property="og:locale" content="en_PK" />
+    <meta property="og:image:type" content="image/png" />
+    <meta name="twitter:title" content="Grounded WooCommerce AI Product Search | Aamir Iqbal" />
+    <meta name="twitter:description" content="A code walkthrough of ShopAsk AI’s WooCommerce product search: catalog indexing, hybrid retrieval, allowed product IDs, live product cards and trade-offs." />
+    <meta name="twitter:image" content="https://aamir404tech.vercel.app/og-image.png" />
+    <meta name="twitter:image:alt" content="Aamir Iqbal, full-stack developer in Swat, Pakistan" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <link rel="stylesheet" href="/stories.css" />
+  </head>
+<body id="top" class="story-page article-page">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="nav">
+      <div class="wrap bar">
+        <a class="brand" href="/#top" aria-label="Aamir Iqbal home"
+          ><img src="/favicon.svg" width="38" height="38" alt="" /><span
+            >Aamir Iqbal</span
+          ></a
+        >
+        <nav aria-label="Main navigation">
+          <a href="/#work">Work</a>
+          <a href="/#about">Profile</a>
+          <a href="/#notes">Notes</a>
+        </nav>
+        <a class="contact-link" href="/#contact"
+          >Contact <span aria-hidden="true">↘</span></a
+        >
+      </div>
+    </header>
+<main id="main" tabindex="-1">
+  <article>
+    <header class="hero story-hero" data-enter>
+      <div class="wrap">
+        <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Aamir Iqbal</a><span aria-hidden="true">/</span><a href="/#notes">Engineering notes</a><span aria-hidden="true">/</span><span aria-current="page">Catalog search</span></nav>
+        <div class="story-heading">
+          <div><p class="label">Engineering note · WordPress &amp; AI</p><h1>Keeping AI recommendations inside the catalog</h1></div>
+          <div class="story-intro"><p class="story-subtitle">A code walkthrough of the WooCommerce shopping assistant.</p><p>A shopping assistant needs to recommend products that the store actually sells. In my WooCommerce plugin, retrieval narrows the choices, and application code validates the product cards after the model replies.</p><a class="text-link" href="https://github.com/AmirIqbalKhan/wc-ai-shopping-assistant">Explore the plugin source <span aria-hidden="true">↗</span></a></div>
+        </div>
+        <div class="story-byline">By <a href="/#about">Aamir Iqbal</a><span aria-hidden="true">·</span><time datetime="2026-12-02">2 December 2026</time></div>
+      </div>
+    </header>
+    <div class="wrap story-overview"><figure class="story-visual story-visual--shopask"><img src="/portfolio/shopask.webp" srcset="/portfolio/shopask-480.webp 480w, /portfolio/shopask-800.webp 800w, /portfolio/shopask.webp 1160w" sizes="(max-width: 720px) 90vw, (min-width: 1600px) 1040px, 70vw" width="1160" height="725" alt="ShopAsk AI product website introducing its WooCommerce shopping assistant." decoding="async" fetchpriority="high" />
+<figcaption>Project interface · <a href="https://github.com/AmirIqbalKhan/wc-ai-shopping-assistant">View the original source ↗</a></figcaption></figure><dl class="story-facts"><div><dt>Project</dt><dd>ShopAsk AI / Virelo</dd></div><div><dt>Code reviewed</dt><dd>a98f85f · public repository</dd></div><div><dt>Focus</dt><dd>Catalog retrieval and response validation</dd></div><div><dt>Looking for the full collection?</dt><dd><a href="/work.html">See all ten projects ↗</a></dd></div></dl></div>
+    <div class="wrap story-layout">
+      <nav class="story-toc" aria-label="On this page"><p class="label">In this note</p><ol><li><a href="#boundaries">Separate search from the answer</a></li><li><a href="#index">Build an index that follows the catalog</a></li><li><a href="#retrieve">Reduce the search space before ranking</a></li><li><a href="#ground">Validate the returned product IDs</a></li><li><a href="#fallbacks">Make uncertainty and cost visible</a></li><li><a href="#evaluate">Test the boundaries before adding more conversation</a></li></ol></nav>
+      <div class="story-body"><section id="boundaries" aria-labelledby="boundaries-heading"><h2 id="boundaries-heading">Separate search from the answer</h2><p>The repository currently calls the plugin Virelo; the portfolio lists the project as ShopAsk AI. This walkthrough follows the implementation at commit <a href="https://github.com/AmirIqbalKhan/wc-ai-shopping-assistant/tree/a98f85fe1f6f56b454636077fb75474fb65f8d96">a98f85f</a>.</p><p>The central design choice is to give the model a candidate set. The language model can help explain those choices, while WooCommerce remains the source of product identifiers, prices, links and availability.</p><ol class="flow-steps"><li><strong>Retrieve</strong><span>Filter and rank indexed catalog products.</span></li><li><strong>Explain</strong><span>Give the model candidates and conversation context.</span></li><li><strong>Validate</strong><span>Check IDs and build live product cards.</span></li></ol></section>
+<section id="index" aria-labelledby="index-heading"><h2 id="index-heading">Build an index that follows the catalog</h2><p>The <a href="https://github.com/AmirIqbalKhan/wc-ai-shopping-assistant/blob/a98f85fe1f6f56b454636077fb75474fb65f8d96/includes/class-indexer.php">indexer</a> checks publication status, password protection and catalog visibility before including a product. The <a href="https://github.com/AmirIqbalKhan/wc-ai-shopping-assistant/blob/a98f85fe1f6f56b454636077fb75474fb65f8d96/includes/class-hooks.php">hook layer</a> responds to product, variation and stock updates, and queues background work. A stock update has a separate path from a full product reindex.</p><p>This separation keeps routine catalog edits from needing the same work every time. It also introduces a trade-off: background processing can lag behind the store. Monitoring that queue matters because retrieval can only work with the index it has.</p></section>
+<section id="retrieve" aria-labelledby="retrieve-heading"><h2 id="retrieve-heading">Reduce the search space before ranking</h2><p>In <a href="https://github.com/AmirIqbalKhan/wc-ai-shopping-assistant/blob/a98f85fe1f6f56b454636077fb75474fb65f8d96/includes/class-retrieval.php">the retrieval implementation</a>, SQL narrows candidates by stock status and available constraints such as budget, color and category. FULLTEXT matching is used where possible; a bounded metadata fallback supplements a small result set.</p><p>Candidate vectors are compared with the query using cosine similarity. A configurable threshold and result limit determine which candidates reach the agent. This bounds the work inside WordPress, but relevant products outside that candidate pool cannot be recovered by the answer model.</p><p>An illustrative request such as “a blue jacket under 80” has several parts. Price is a constraint; color is an attribute; the words also guide retrieval. This is why a conversational search feature needs more than one similarity score.</p></section>
+<section id="ground" aria-labelledby="ground-heading"><h2 id="ground-heading">Validate the returned product IDs</h2><p><a href="https://github.com/AmirIqbalKhan/wc-ai-shopping-assistant/blob/a98f85fe1f6f56b454636077fb75474fb65f8d96/includes/class-agent.php">The agent</a> receives a candidate payload and an allowed-ID map. After the response is parsed, recommendations outside that map are discarded. The remaining IDs are looked up again through WooCommerce, and the product cards use live names, prices, URLs and stock data.</p><p>Purchasability and supported product types determine whether a card can offer an add-to-cart action. The model is therefore not the source of the card’s price or destination.</p><p>This check has a precise limit: it constrains the product cards. The free-form reply and the explanation of why an item matches are still model-generated text. Valid IDs alone do not prove that every sentence is accurate.</p></section>
+<section id="fallbacks" aria-labelledby="fallbacks-heading"><h2 id="fallbacks-heading">Make uncertainty and cost visible</h2><p>When retrieval produces no candidates, the agent returns a no-match response and asks about broadening the search. Provider errors take a separate error path. A product should make those states distinguishable so a customer knows whether to change the request or retry later.</p><p>The <a href="https://github.com/AmirIqbalKhan/wc-ai-shopping-assistant/blob/a98f85fe1f6f56b454636077fb75474fb65f8d96/includes/class-rest.php">REST handler</a> checks a WordPress nonce for storefront queries, applies rate limits and bounds query length. A nonce is a request check, not proof that a shopper is a trusted administrator.</p><p>The <a href="https://github.com/AmirIqbalKhan/wc-ai-shopping-assistant/blob/a98f85fe1f6f56b454636077fb75474fb65f8d96/includes/class-local-embeddings.php">local embedding option</a> uses token and character-bigram hashing. It reduces dependence on an external embedding service, with a different matching behavior from a learned semantic embedding. Catalog and query vectors need compatible representations; changing the embedding setup calls for a reindex.</p></section>
+<section id="evaluate" aria-labelledby="evaluate-heading"><h2 id="evaluate-heading">Test the boundaries before adding more conversation</h2><p>The checks I would prioritize are a fabricated product ID in a model response, a product hidden after indexing, stock changing between retrieval and rendering, an impossible budget, and a provider timeout. Each exercises a different boundary in the flow.</p><p>For retrieval quality, I would use a small set of real store queries with expected products, then inspect misses before tuning thresholds. For product quality, I would review no-match searches and useful product clicks. These are evaluation suggestions, not benchmark results from a production store.</p><p>The lesson is practical: let the model explain a constrained set of choices, and let application code decide which store records can become interactive product cards.</p></section></div>
+    </div>
+  </article>
+  <aside class="wrap story-related" aria-label="Related work"><h2>Keep exploring</h2><div><a href="/work.html#shopask">ShopAsk AI project and product demo <span aria-hidden="true">↗</span></a><a href="/projects/bite-whatsapp-ordering.html">BITE: conversational ordering in WhatsApp <span aria-hidden="true">↗</span></a></div></aside>
+  <section class="story-contact"><div class="wrap"><p class="label">Work with Aamir</p><h2>Have a similar challenge?</h2><p>Tell me what you’re building and where you need a hand.</p><a class="btn btn--primary" href="mailto:aamiriqbalkhan001@gmail.com?subject=Portfolio%20enquiry%20%E2%80%94%20WooCommerce%20AI">Start a conversation <span aria-hidden="true">↗</span></a></div></section>
+</main>
+<footer class="footer">
+      <div class="wrap footer-inner">
+        <span>© Aamir Iqbal</span>
+        <div>
+          <a class="text-link" href="https://github.com/AmirIqbalKhan"
+            >GitHub <span class="arrow" aria-hidden="true">↗</span></a
+          ><a class="text-link" href="https://www.linkedin.com/in/aamir404tech/"
+            >LinkedIn <span class="arrow" aria-hidden="true">↗</span></a
+          ><a class="text-link" href="#top">Back to top ↑</a>
+        </div>
+      </div>
+    </footer>
+<script type="module" src="/assets/motion/motion.js"></script>
+<script type="module" src="/script.js"></script>
+</body>
+</html>

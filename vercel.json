@@ -86,6 +86,11 @@
       "source": "/work/",
       "destination": "/work.html",
       "permanent": true
+    },
+    {
+      "source": "/work/madzvisa",
+      "destination": "/work.html",
+      "permanent": true
     }
   ]
 }

@@ -1,6 +1,7 @@
 import { defineConfig } from "vite";
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
+import { stories } from "./content/stories.mjs";
 
 const hosting = JSON.parse(
   readFileSync(new URL("./vercel.json", import.meta.url), "utf8"),
@@ -17,6 +18,7 @@ export default defineConfig({
       input: {
         home: fileURLToPath(new URL("./index.html", import.meta.url)),
         work: fileURLToPath(new URL("./work.html", import.meta.url)),
+        ...Object.fromEntries(stories.map((story) => [story.file.replaceAll("/", "-"), fileURLToPath(new URL(`./${story.file}`, import.meta.url))])),
       },
     },
   },
