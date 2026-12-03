@@ -127,6 +127,10 @@ for (const page of pages) {
     "twitter:image": `${origin}/og-image.png`,
     "twitter:image:alt": "Aamir Iqbal, full-stack developer in Swat, Pakistan",
     robots: "index, follow, max-image-preview:large",
+    ...(isHome ? {
+      "google-site-verification": "W4VlYD3tZuE8wnq3O9t3etgvzcB2GLnIDQAaZg8CGCM",
+      "msvalidate.01": "9EB153D51EC0A5B1F19E190F2EAA9F7A",
+    } : {}),
   };
   const additions = [];
   for (const [key, value] of Object.entries(metas)) {
