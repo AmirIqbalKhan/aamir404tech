@@ -147,6 +147,25 @@ Working intent map: homepage → “Aamir Iqbal developer” / “full-stack dev
 - `npm run seo:check`: passed; generated files are deterministic and current.
 - `npm test`: 17 passed, including six viewport widths, keyboard navigation, motion completion, no-JavaScript behavior, automated WCAG AA checks, raw-HTML graph integrity, local links, responsive assets, sitemap and RSS.
 - Mobile homepage, mobile archive and desktop archive screenshots were inspected after the edits. No clipping or overlap was observed.
-- Production redirects and final live Lighthouse measurements will be recorded after deployment below.
+- Production deployment `5fde4f3` succeeded. Both canonical pages returned 200 with the new metadata and 3/10 project counts. `/index.html` → `/`, `/work` → `/work.html` and `/work/` → `/work.html` each returned 308. A missing URL still returned 404.
+- Sitemap, feed, robots, both AI-readable files and a new responsive image returned 200. The unversioned motion module returned `Cache-Control: public, max-age=0, must-revalidate`.
+
+### Live measurements after deployment
+
+Two sequential rounds used the same Lighthouse 12.8.2 mobile settings as the baseline. A second round investigated higher blocking time in the first round; both are retained here to avoid selecting only the better scores. Raw reports and HTTP evidence are in `qa/seo/after/` locally.
+
+| Metric | Homepage run 1 / run 2 | Archive run 1 / run 2 |
+| --- | ---: | ---: |
+| Performance | 94 / 100 | 97 / 100 |
+| Accessibility | 100 / 100 | 100 / 100 |
+| Best practices | 100 / 100 | 100 / 100 |
+| SEO | 100 / 100 | 100 / 100 |
+| Largest Contentful Paint | 1.86 s / 1.55 s | 1.52 s / 1.48 s |
+| Cumulative Layout Shift | 0 / 0 | 0 / 0 |
+| Total Blocking Time | 248 ms / 0 ms | 182 ms / 74 ms |
+
+The first after-run recorded 80,813 image-transfer bytes on the homepage versus 110,344 before (about 27% less), and 213,045 versus 480,577 on the archive (about 56% less). Responsive-image estimated waste fell from 51 to 18 KiB on the homepage and 374 to 65 KiB on the archive; the lead-image lazy-loading finding is resolved. These are Lighthouse-observed requests, not a guarantee for every viewport or device.
+
+Host CPU benchmark readings varied considerably between runs. Blocking time and performance scores also varied; a reliable overall speed gain cannot be inferred from this small sample. The image-transfer reduction and deployed crawl fixes are directly verified. Small pre-existing unminified motion assets and remaining responsive-image opportunities are lower-priority improvements, not crawl blockers.
 
 Edit visible project/notes content first, then run `npm run seo:sync`. Metadata, canonical origin and identity live in `scripts/sync-seo.mjs`. Keep public project IDs stable. Lab artifacts and screenshots are stored locally under `qa/seo/` and are not part of the production bundle.
