@@ -5,8 +5,8 @@ import { stories } from "../content/stories.mjs";
 import { renderStories } from "./render-stories.mjs";
 
 // The visible HTML is the source of truth for projects and engineering notes.
-// Update this date only when the public content changes substantially.
-const contentUpdated = "2026-12-02";
+const portfolioUpdated = "2026-12-09";
+const storiesUpdated = "2026-12-02";
 const origin = "https://aamir404tech.vercel.app";
 const email = "aamiriqbalkhan001@gmail.com";
 const root = new URL("../", import.meta.url);
@@ -20,8 +20,8 @@ const metadata = {
   },
   "work.html": {
     path: "/work.html",
-    title: "Web, Mobile & AI Projects | Aamir Iqbal",
-    description: "Explore 10 projects by Aamir Iqbal, including M&P Logistics, BITE, HomeFLY and ShopAsk AI: web and mobile apps, a WooCommerce plugin, demos and concepts.",
+    title: "Desktop, Web & Mobile Projects | Aamir Iqbal",
+    description: "Explore projects by Aamir Iqbal, including Parti Desktop for architectural modeling, Klyro for WordPress, M&P Logistics, and the HomeFLY delivery app.",
   },
   ...Object.fromEntries(stories.map((story) => [story.file, story])),
 };
@@ -54,7 +54,7 @@ const projects = findAll(archive.dom, (node) => node.tagName === "article" && ha
   image: absolute(attr(find(node, (n) => n.tagName === "img"), "src")),
   sources: findAll(find(node, (n) => hasClass(n, "project-links")), (n) => n.tagName === "a" && attr(n, "href")?.startsWith("https://")).map((n) => ({ label: cleanText(n), url: attr(n, "href") })),
 }));
-if (projects.length !== 10 || new Set(projects.map((p) => p.id)).size !== 10) throw Error("Expected ten uniquely identified archive projects");
+if (projects.some((p) => !p.id) || new Set(projects.map((p) => p.id)).size !== projects.length) throw Error("Archive projects must have unique IDs");
 const notes = findAll(home.dom, (node) => hasClass(node, "note-detail")).map((node) => ({
   id: attr(node, "id"),
   title: cleanText(find(node, (n) => n.tagName === "summary")),
@@ -105,6 +105,19 @@ function shared(path, content) {
   write(`public/${path}`, content);
 }
 
+// Power the interactive globe from the same articles as the static archive.
+const globeProjects = projects.map((project) => {
+  const card = find(archive.dom, (node) => attr(node, "id") === project.id);
+  const links = findAll(find(card, (node) => hasClass(node, "project-links")), (node) => node.tagName === "a");
+  return {
+    id: project.id, name: project.name, category: project.category, description: project.description,
+    image: new URL(project.image).pathname,
+    alt: attr(find(card, (node) => node.tagName === "img"), "alt"),
+    links: links.map((link) => ({label: cleanText(link), href: attr(link, "href")})),
+  };
+});
+write("atlas/projects.json", JSON.stringify(globeProjects, null, 2) + "\n");
+
 for (const page of pages) {
   const isHome = page.path === "/";
   const isArchive = page.path === "/work.html";
@@ -120,7 +133,7 @@ for (const page of pages) {
   };
   const graph = [website, person, pageNode, ...selected.map(creativeWork)];
   if (isArchive) graph.push({
-    "@type": "ItemList", "@id": `${url}#projects`, name: "All ten projects", numberOfItems: projects.length,
+    "@type": "ItemList", "@id": `${url}#projects`, name: "All projects", numberOfItems: projects.length,
     itemListElement: projects.map((p, i) => ({ "@type": "ListItem", position: i + 1, item: { "@id": projectId(p) } })),
   }, {
     "@type": "BreadcrumbList", "@id": `${url}#breadcrumb`, itemListElement: [
@@ -140,7 +153,7 @@ for (const page of pages) {
     if (isArticle) graph.push({
       "@type":"TechArticle", "@id":`${url}#article`, headline:page.heading,
       description:page.description, url, inLanguage:"en",
-      datePublished:contentUpdated,dateModified:contentUpdated,
+      datePublished:storiesUpdated,dateModified:storiesUpdated,
       author:{"@id":person["@id"]},publisher:{"@id":person["@id"]},
       mainEntityOfPage:{"@id":pageNode["@id"]},about:{"@id":projectId(selected[0])},
       image:absolute(`/portfolio/${page.image}.webp`),
@@ -188,7 +201,7 @@ const images = (page) => [...new Set(findAll(page.dom, (n) => n.tagName === "img
 shared("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>
 <!-- Aamir Iqbal: canonical, indexable pages only. -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
-${pages.map((p) => `  <url>\n    <loc>${absolute(p.path)}</loc>\n    <lastmod>${contentUpdated}</lastmod>\n${images(p).map((image) => `    <image:image><image:loc>${escape(image)}</image:loc></image:image>`).join("\n")}\n  </url>`).join("\n")}
+${pages.map((p) => `  <url>\n    <loc>${absolute(p.path)}</loc>\n    <lastmod>${p.kind ? storiesUpdated : portfolioUpdated}</lastmod>\n${images(p).map((image) => `    <image:image><image:loc>${escape(image)}</image:loc></image:image>`).join("\n")}\n  </url>`).join("\n")}
 </urlset>
 `);
 shared("feed.xml", `<?xml version="1.0" encoding="UTF-8"?>
@@ -203,7 +216,7 @@ ${feedNotes.map((note) => `    <item>\n      <title>${escape(note.title)}</title
   </channel>
 </rss>
 `);
-const summary = `# Aamir Iqbal\n\n> ${metadata["index.html"].description}\n\nAamir founded 404 Tech while studying computer science at the University of Engineering & Technology Peshawar. The portfolio includes shipped work, demos, concepts and creative experiments; each project description states its scope.\n\n## Portfolio\n\n- [Profile and featured work](${origin}/): Biography, three featured projects, engineering notes and contact details.\n- [All ten projects](${origin}/work.html): Complete archive with public demo, source and repository links.\n\n## Projects\n\n${projects.map((p) => `- [${p.name}](${projectUrl(p)}): ${p.description}`).join("\n")}\n\n## Engineering notes\n\n- [Engineering notes](${origin}/#notes): Architecture, interfaces, AI, performance, maintenance, the TypeScript stack and collaboration.\n- [RSS feed](${origin}/feed.xml): The seven notes, with their text and permanent links.\n\n## Contact and identity\n\n- Email: ${email}\n- [GitHub](${person.sameAs[0]}): Public repositories.\n- [LinkedIn](${person.sameAs[1]}): Profile and public project announcements.\n\n## Optional\n\n- [Full text](${origin}/llms-full.txt): Portfolio descriptions, source links and engineering notes.\n`;
+const summary = `# Aamir Iqbal\n\n> ${metadata["index.html"].description}\n\nAamir founded 404 Tech while studying computer science at the University of Engineering & Technology Peshawar. The portfolio includes shipped work, demos, concepts and creative experiments; each project description states its scope.\n\n## Portfolio\n\n- [Profile and featured work](${origin}/): Biography, three featured projects, engineering notes and contact details.\n- [All projects](${origin}/work.html): Complete archive with public demo, source and repository links.\n\n## Projects\n\n${projects.map((p) => `- [${p.name}](${projectUrl(p)}): ${p.description}`).join("\n")}\n\n## Engineering notes\n\n- [Engineering notes](${origin}/#notes): Architecture, interfaces, AI, performance, maintenance, the TypeScript stack and collaboration.\n- [RSS feed](${origin}/feed.xml): The seven notes, with their text and permanent links.\n\n## Contact and identity\n\n- Email: ${email}\n- [GitHub](${person.sameAs[0]}): Public repositories.\n- [LinkedIn](${person.sameAs[1]}): Profile and public project announcements.\n\n## Optional\n\n- [Full text](${origin}/llms-full.txt): Portfolio descriptions, source links and engineering notes.\n`;
 const readingLinks = storyPages.map(p=>`- [${p.heading}](${absolute(p.path)}): ${p.description}`).join("\n");
 shared("llms.txt", summary.replace("## Engineering notes",`## Project stories and technical writing\n\n${readingLinks}\n\n## Engineering notes`).replace("The seven notes, with their text and permanent links.","The technical article and seven notes, with text and permanent links."));
 const biography = findAll(find(home.dom, (n) => hasClass(n, "bio")), (n) => n.tagName === "p").map(cleanText).join("\n\n");

@@ -4,6 +4,8 @@ import AxeBuilder from "@axe-core/playwright";
 const email = "aamiriqbalkhan001@gmail.com";
 const featured = ["M&P Logistics", "BITE", "HomeFLY"];
 const projects = [
+  "Parti Desktop",
+  "Klyro",
   ...featured,
   "TaleemX",
   "ShopAsk AI",
@@ -30,6 +32,11 @@ for (const width of [320, 390, 768, 820, 1024, 1440]) {
     await expect(page.locator("h1")).toHaveText("Aamir Iqbal");
     await expect(page.locator(".project h3")).toHaveText(featured);
     await expect(page.locator(".bio")).toContainText("UET Peshawar");
+    await expect(page.getByRole("link", { name: "GitHub profile" })).toHaveAttribute(
+      "href", "https://github.com/AmirIqbalKhan",
+    );
+    await expect(page.getByRole("link", { name: "Parti Desktop", exact: true })).toHaveAttribute("href", "/work.html#parti-desktop");
+    await expect(page.getByRole("link", { name: "Klyro", exact: true })).toHaveAttribute("href", "/work.html#klyro");
     await expect(page.locator(".email-row a")).toHaveAttribute(
       "href",
       "mailto:" + email,
@@ -41,6 +48,8 @@ for (const width of [320, 390, 768, 820, 1024, 1440]) {
     await expect(page).toHaveURL(/\/work\.html$/);
     await expect(page.locator("h1")).toHaveText("Project archive");
     await expect(page.locator(".project h3")).toHaveText(projects);
+    await expect(page.getByRole("link", { name: "Visit Klyro" })).toHaveAttribute("href", "https://klyro-ruddy.vercel.app/");
+    await expect(page.getByRole("link", { name: "View the project desk" })).toHaveAttribute("href", "/portfolio/parti-desktop.webp");
     for (const image of await page.locator(".project img").all()) {
       await image.scrollIntoViewIfNeeded();
       await expect

@@ -12,7 +12,7 @@ const text = (node) => node.nodeName === "#text" ? node.value : (node.childNodes
 const first = (dom, predicate) => all(dom, predicate)[0];
 const meta = (dom, key) => attr(first(dom, (n) => n.tagName === "meta" && (attr(n, "name") === key || attr(n, "property") === key)), "content");
 
-test("initial HTML connects canonical pages, identity and all ten projects", async ({ request }) => {
+test("initial HTML connects canonical pages, identity and all archive projects", async ({ request }) => {
   const titles = [];
   const descriptions = [];
   for (const path of routes) {
@@ -46,11 +46,11 @@ test("initial HTML connects canonical pages, identity and all ten projects", asy
     expect(graph.find((n) => n["@type"] === "WebSite").name).toBe("Aamir Iqbal");
     expect(graph.find((n) => n["@type"] === "Person").alumniOf).toBeUndefined();
     const works = graph.filter((n) => n["@type"] === "CreativeWork");
-    expect(works).toHaveLength(path === "/" ? 3 : path === "/work.html" ? 10 : 1);
+    expect(works).toHaveLength(path === "/" ? 3 : path === "/work.html" ? 12 : 1);
     if (path === "/work.html") {
       const list = graph.find((n) => n["@type"] === "ItemList");
-      expect(list.numberOfItems).toBe(10);
-      expect(list.itemListElement.map((n) => n.position)).toEqual([1,2,3,4,5,6,7,8,9,10]);
+      expect(list.numberOfItems).toBe(works.length);
+      expect(list.itemListElement.map((n) => n.position)).toEqual(works.map((_, i) => i + 1));
       for (const work of works) {
         const anchor = new URL(work["@id"]).hash.slice(1).replace(/-project$/, "");
         const article = first(dom, (n) => n.tagName === "article" && attr(n, "id") === anchor);
@@ -126,7 +126,7 @@ test("sitemap and RSS are valid XML with canonical URLs and useful note content"
   }, { sitemap, feed });
   expect(result.errors).toBe(0);
   expect(result.urls).toEqual(routes.map(path=>origin+path));
-  expect(result.images).toHaveLength(18);
+  expect(result.images).toHaveLength(20);
   for (const image of new Set(result.images)) expect((await request.get(new URL(image).pathname)).status()).toBe(200);
   expect(result.notes).toHaveLength(8);
   for (const note of result.notes) {

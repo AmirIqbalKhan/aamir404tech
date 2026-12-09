@@ -1,0 +1,198 @@
+[
+  {
+    "id": "parti-desktop",
+    "name": "Parti Desktop",
+    "category": "Desktop BIM studio",
+    "description": "Architects can use Codex to edit a building model, inspect it in 3D and export drawings and IFC files from the same model.",
+    "image": "/portfolio/parti-desktop.webp",
+    "alt": "Parti’s project desk with a courtyard house elevation and controls to create, open or import a project.",
+    "links": [
+      {
+        "label": "View the project desk",
+        "href": "/portfolio/parti-desktop.webp"
+      }
+    ]
+  },
+  {
+    "id": "klyro",
+    "name": "Klyro",
+    "category": "WordPress connector",
+    "description": "Klyro connects Codex or Claude Desktop to WordPress. Describe a site in a brief, then review the draft pages and edit their layouts in Elementor.",
+    "image": "/portfolio/klyro.webp",
+    "alt": "Klyro’s Mac app with a WordPress site address and Codex selected as the assistant.",
+    "links": [
+      {
+        "label": "Visit Klyro",
+        "href": "https://klyro-ruddy.vercel.app/"
+      }
+    ]
+  },
+  {
+    "id": "mp",
+    "name": "M&P Logistics",
+    "category": "Website redesign",
+    "description": "I helped redesign the logistics company’s website with clearer navigation, stronger visual hierarchy and motion throughout the experience.",
+    "image": "/portfolio/mp.webp",
+    "alt": "M&P Logistics website with a red cargo container and the headline Delivering the Future.",
+    "links": [
+      {
+        "label": "Read the project story",
+        "href": "/projects/mp-logistics.html"
+      },
+      {
+        "label": "Watch the redesign",
+        "href": "https://www.linkedin.com/feed/update/urn:li:activity:7533206917205094400/"
+      }
+    ]
+  },
+  {
+    "id": "bite",
+    "name": "BITE",
+    "category": "WhatsApp ordering",
+    "description": "An AI-powered ordering flow that shares the menu, handles customizations and takes delivery requests in a WhatsApp chat.",
+    "image": "/portfolio/bite.webp",
+    "alt": "Title frame from the BITE WhatsApp ordering demo.",
+    "links": [
+      {
+        "label": "Read the project story",
+        "href": "/projects/bite-whatsapp-ordering.html"
+      },
+      {
+        "label": "Watch the demo",
+        "href": "https://www.linkedin.com/feed/update/urn:li:activity:7532939564412276736/"
+      }
+    ]
+  },
+  {
+    "id": "homefly",
+    "name": "HomeFLY",
+    "category": "iOS app",
+    "description": "I worked with Aimal Shah to launch HomeFLY, a food delivery app built for Swat.",
+    "image": "/portfolio/homefly.webp",
+    "alt": "The HomeFLY Delivery app showing nearby restaurants and food categories.",
+    "links": [
+      {
+        "label": "Read the project story",
+        "href": "/projects/homefly-delivery.html"
+      },
+      {
+        "label": "App Store",
+        "href": "https://apps.apple.com/dz/app/homefly-delivery/id6826359914"
+      },
+      {
+        "label": "Launch post",
+        "href": "https://www.linkedin.com/feed/update/urn:li:activity:7524422729555603456/"
+      }
+    ]
+  },
+  {
+    "id": "taleemx",
+    "name": "TaleemX",
+    "category": "School software",
+    "description": "A web console and mobile app that connect school administrators, teachers, students and parents through shared attendance, timetables and assignments.",
+    "image": "/portfolio/taleemx.webp",
+    "alt": "The TaleemX mobile sign-in screen.",
+    "links": [
+      {
+        "label": "Watch the demo",
+        "href": "https://www.linkedin.com/feed/update/urn:li:activity:7518446230029623297/"
+      },
+      {
+        "label": "Repository",
+        "href": "https://github.com/AmirIqbalKhan/TaleemX"
+      }
+    ]
+  },
+  {
+    "id": "shopask",
+    "name": "ShopAsk AI",
+    "category": "WooCommerce plugin",
+    "description": "A plugin that searches a store’s WooCommerce catalog in response to plain-language questions and recommends products from that catalog.",
+    "image": "/portfolio/shopask.webp",
+    "alt": "The ShopAsk AI product website.",
+    "links": [
+      {
+        "label": "Read the code walkthrough",
+        "href": "/notes/woocommerce-ai-product-search.html"
+      },
+      {
+        "label": "Visit the site",
+        "href": "https://shopaskai-landing.vercel.app/"
+      },
+      {
+        "label": "Repository",
+        "href": "https://github.com/AmirIqbalKhan/wc-ai-shopping-assistant"
+      }
+    ]
+  },
+  {
+    "id": "cms",
+    "name": "WhatsApp CMS",
+    "category": "Website management",
+    "description": "An admin workflow that lets authorized staff manage site content, upload documents and search records from WhatsApp.",
+    "image": "/portfolio/cms.webp",
+    "alt": "A demo conversation with a website management assistant.",
+    "links": [
+      {
+        "label": "View the post",
+        "href": "https://www.linkedin.com/feed/update/urn:li:activity:7527887823262326784/"
+      }
+    ]
+  },
+  {
+    "id": "nexora",
+    "name": "Nexora",
+    "category": "ERP concept",
+    "description": "A product concept for bringing finance, inventory, HR and procurement into one system, with AI agents preparing work for human approval.",
+    "image": "/portfolio/nexora.webp",
+    "alt": "Nexora concept presentation with an illustrative business dashboard.",
+    "links": [
+      {
+        "label": "View the concept",
+        "href": "https://www.linkedin.com/feed/update/urn:li:activity:7524969408096526336/"
+      }
+    ]
+  },
+  {
+    "id": "homedrive",
+    "name": "HomeDrive",
+    "category": "Ride app concept",
+    "description": "An in-development app concept for connecting riders and drivers in Swat.",
+    "image": "/portfolio/homedrive.webp",
+    "alt": "The HomeDrive announcement with a car on a road in Swat.",
+    "links": [
+      {
+        "label": "View the announcement",
+        "href": "https://www.linkedin.com/feed/update/urn:li:activity:7520180901662699520/"
+      }
+    ]
+  },
+  {
+    "id": "brand",
+    "name": "Midnight Koi",
+    "category": "Brand exploration",
+    "description": "An AI-assisted visual identity experiment that explores a logo, typography, packaging and branded spaces.",
+    "image": "/portfolio/brand.webp",
+    "alt": "The Midnight Koi brand board with its red and black packaging and identity.",
+    "links": [
+      {
+        "label": "View the exploration",
+        "href": "https://www.linkedin.com/feed/update/urn:li:activity:7532893381006544896/"
+      }
+    ]
+  },
+  {
+    "id": "code",
+    "name": "Code-generated video",
+    "category": "Motion experiment",
+    "description": "An experiment in making a video from a prompt with open-source tools and Hy4 Flash.",
+    "image": "/portfolio/code.webp",
+    "alt": "A title card from the code-generated video about WhatsApp ordering.",
+    "links": [
+      {
+        "label": "Watch the experiment",
+        "href": "https://www.linkedin.com/feed/update/urn:li:activity:7528936306031271936/"
+      }
+    ]
+  }
+]

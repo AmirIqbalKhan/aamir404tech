@@ -15,7 +15,7 @@ export const stories = [
       { id: "motion", title: "Motion with a supporting role", html: `<p>The walkthrough adds subtle animation to the refreshed layout. Motion can help a new screen feel connected, but the practical test is whether someone can still find their next action immediately.</p><p>For this kind of experience, I would review keyboard focus, reduced-motion behavior, text contrast and phone layouts alongside the visual sequence. Those are useful acceptance criteria for a redesign, rather than a substitute for observing actual customers.</p>` },
       { id: "result", title: "The visible result", html: `<p>The published result is a redesign demonstration showing the updated layout, navigation and motion. The linked post documents the work. A conversion or performance uplift has not been published with it.</p><p>For a future evaluation, I would measure completion of a tracking task, findability of service information and time to the contact route. These connect the visual work to the jobs people arrive to do.</p>` },
     ],
-    related: [{path:"/projects/homefly-delivery.html",label:"HomeFLY: a local delivery product"},{path:"/work.html",label:"Explore all ten projects"}],
+    related: [{path:"/projects/homefly-delivery.html",label:"HomeFLY: a local delivery product"},{path:"/work.html",label:"Explore all projects"}],
   },
   {
     file: "projects/bite-whatsapp-ordering.html", path: "/projects/bite-whatsapp-ordering.html", projectId: "bite", kind: "case",

@@ -10,12 +10,32 @@ I started building for clients while studying computer science in Peshawar.
 
 I founded 404 Tech while at UET Peshawar. My work ranges from SaaS dashboards and a licensed WooCommerce plugin to offline point-of-sale prototypes for small businesses. I design the interfaces and build the software behind them.
 
+I built Parti Desktop for architects who want to model buildings with Codex, and Klyro for WordPress users who want to turn a brief into editable pages.
+
 Based in Swat, Khyber Pakhtunkhwa, Pakistan.
 Email: aamiriqbalkhan001@gmail.com
 GitHub: https://github.com/AmirIqbalKhan
 LinkedIn: https://www.linkedin.com/in/aamir404tech/
 
 ## Projects
+
+### Parti Desktop
+
+Desktop BIM studio
+https://aamir404tech.vercel.app/work.html#parti-desktop
+
+Architects can use Codex to edit a building model, inspect it in 3D and export drawings and IFC files from the same model.
+
+
+
+### Klyro
+
+WordPress connector
+https://aamir404tech.vercel.app/work.html#klyro
+
+Klyro connects Codex or Claude Desktop to WordPress. Describe a site in a brief, then review the draft pages and edit their layouts in Elementor.
+
+- Visit Klyro: https://klyro-ruddy.vercel.app/
 
 ### M&P Logistics
 

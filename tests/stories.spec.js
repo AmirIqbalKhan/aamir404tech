@@ -22,8 +22,8 @@ for (const width of [320,390,1440]) {
       await page.locator(".story-toc a").last().click();
       await expect(page.locator(".story-body section").last()).toBeInViewport();
       await expect(page.getByRole("link",{name:"Start a conversation"})).toHaveAttribute("href",/^mailto:aamiriqbalkhan001@gmail\.com\?subject=/);
-      await page.getByRole("link",{name:"See all ten projects"}).click();
-      await expect(page.locator("article.project")).toHaveCount(10);
+      await page.getByRole("link",{name:"See all projects"}).click();
+      await expect(page.locator("article.project")).toHaveCount(12);
     }
     expect(errors).toEqual([]);
   });

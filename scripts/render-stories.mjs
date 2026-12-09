@@ -35,7 +35,7 @@ ${header}
         <div class="story-byline">By <a href="/#about">Aamir Iqbal</a><span aria-hidden="true">·</span><time datetime="2026-12-02">2 December 2026</time></div>
       </div>
     </header>
-    <div class="wrap story-overview">${picture}<dl class="story-facts">${story.facts.map(([key,value])=>`<div><dt>${escape(key)}</dt><dd>${escape(value)}</dd></div>`).join("")}<div><dt>Looking for the full collection?</dt><dd><a href="/work.html">See all ten projects ↗</a></dd></div></dl></div>
+    <div class="wrap story-overview">${picture}<dl class="story-facts">${story.facts.map(([key,value])=>`<div><dt>${escape(key)}</dt><dd>${escape(value)}</dd></div>`).join("")}<div><dt>Looking for the full collection?</dt><dd><a href="/work.html">See all projects ↗</a></dd></div></dl></div>
     <div class="wrap story-layout">
       <nav class="story-toc" aria-label="On this page"><p class="label">In this ${article ? "note" : "project"}</p><ol>${story.sections.map(s=>`<li><a href="#${s.id}">${escape(s.title)}</a></li>`).join("")}</ol></nav>
       <div class="story-body">${story.sections.map(s=>`<section id="${s.id}" aria-labelledby="${s.id}-heading"><h2 id="${s.id}-heading">${escape(s.title)}</h2>${s.html}</section>`).join("\n")}</div>

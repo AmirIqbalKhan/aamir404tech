@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="page-type" content="service" />
     <meta name="site-kind" content="other" />
-    <meta name="theme-color" content="#f3f1e9" />
+    <meta name="theme-color" content="#181616" />
     <meta name="author" content="Aamir Iqbal" />
     <title>BITE WhatsApp AI Ordering Project | Aamir Iqbal</title>
     <meta name="description" content="How Aamir Iqbal built a conversational ordering experience for BITE, covering menus, item customization, size confirmation and delivery requests in WhatsApp." />
@@ -45,6 +45,7 @@
     <link rel="stylesheet" href="/assets/motion/motion.css" />
     <link rel="stylesheet" href="/assets/moments/picture-develops/moment.css" />
     <link rel="stylesheet" href="/styles.css" />
+    <link rel="stylesheet" href="/atlas.css" />
     <script src="/entrance.js"></script>
     <script type="application/ld+json">
       {
@@ -166,20 +167,16 @@
 <body id="top" class="story-page case-page">
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="nav">
-      <div class="wrap bar">
-        <a class="brand" href="/#top" aria-label="Aamir Iqbal home"
-          ><img src="/favicon.svg" width="38" height="38" alt="" /><span
-            >Aamir Iqbal</span
-          ></a
-        >
-        <nav aria-label="Main navigation">
-          <a href="/#work">Work</a>
-          <a href="/#about">Profile</a>
-          <a href="/#notes">Notes</a>
+      <div class="atlas-header">
+        <nav class="atlas-nav" aria-label="Main navigation">
+          <a href="/work.html" data-view="index">Projects</a>
+          <a href="/#about" data-view="about">About</a>
         </nav>
-        <a class="contact-link" href="/#contact"
-          >Contact <span aria-hidden="true">↘</span></a
-        >
+        <div class="atlas-discipline"><span class="atlas-beacon" aria-hidden="true"></span>Full-stack development</div>
+        <a class="atlas-brand" href="/" aria-label="Aamir Iqbal home">Aamir <em>Iqbal</em></a>
+        <div class="atlas-place">Swat, Pakistan</div>
+        <div class="atlas-social"><a href="https://github.com/AmirIqbalKhan" rel="me" aria-label="GitHub profile">GitHub ↗</a></div>
+        <a class="atlas-contact" href="/#contact" data-view="contact">Start a project <span aria-hidden="true">↗</span></a>
       </div>
     </header>
 <main id="main" tabindex="-1">
@@ -195,7 +192,7 @@
       </div>
     </header>
     <div class="wrap story-overview"><figure class="story-visual story-visual--bite"><img src="/portfolio/bite.webp"  width="640" height="360" alt="BITE title and phone frame from the public WhatsApp ordering demonstration." decoding="async" fetchpriority="high" />
-<figcaption>Project preview · <a href="https://www.linkedin.com/feed/update/urn:li:activity:7532939564412276736/">View the original source ↗</a></figcaption></figure><dl class="story-facts"><div><dt>Contribution</dt><dd>AI ordering experience</dd></div><div><dt>Interface</dt><dd>WhatsApp conversation</dd></div><div><dt>Status</dt><dd>Public demo and experiment</dd></div><div><dt>Looking for the full collection?</dt><dd><a href="/work.html">See all ten projects ↗</a></dd></div></dl></div>
+<figcaption>Project preview · <a href="https://www.linkedin.com/feed/update/urn:li:activity:7532939564412276736/">View the original source ↗</a></figcaption></figure><dl class="story-facts"><div><dt>Contribution</dt><dd>AI ordering experience</dd></div><div><dt>Interface</dt><dd>WhatsApp conversation</dd></div><div><dt>Status</dt><dd>Public demo and experiment</dd></div><div><dt>Looking for the full collection?</dt><dd><a href="/work.html">See all projects ↗</a></dd></div></dl></div>
     <div class="wrap story-layout">
       <nav class="story-toc" aria-label="On this page"><p class="label">In this project</p><ol><li><a href="#brief">Start where the customer already is</a></li><li><a href="#flow">From a request to an order</a></li><li><a href="#tradeoffs">Friendly language needs precise state</a></li><li><a href="#result">A working direction for restaurant automation</a></li></ol></nav>
       <div class="story-body"><section id="brief" aria-labelledby="brief-heading"><h2 id="brief-heading">Start where the customer already is</h2><p>The idea is to make food ordering feel like a familiar exchange. Someone can ask about the menu, describe what they want and refine the details inside WhatsApp. The published demo covers natural messages, customization, size confirmation and delivery requests.</p><p>A conversation removes the need to learn a new interface, but it also removes the structure that form fields provide. The product challenge is to preserve the useful detail of an order while allowing flexible language.</p></section>

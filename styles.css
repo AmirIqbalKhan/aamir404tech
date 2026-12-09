@@ -308,6 +308,14 @@ a:focus-visible > .arrow {
 .art-mp {
   background: #eae8dc;
 }
+.art-klyro {
+  background: #351826;
+}
+.art-klyro img {
+  width: auto;
+  height: 85%;
+  border-radius: 4px;
+}
 .art-bite {
   background: #111014;
 }
