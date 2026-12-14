@@ -6,6 +6,8 @@ Aamir founded 404 Tech while studying computer science at the University of Engi
 
 ## Portfolio
 
+- [Blog](https://aamir404tech.vercel.app/blog.html): Practical guides on restaurant software, motion graphics and web performance.
+- [Motion graphics showreel](https://aamir404tech.vercel.app/showreel.html): A 31-second introduction to the [film collection](https://aamir404tech.vercel.app/#motion).
 - [Profile and featured work](https://aamir404tech.vercel.app/): Biography, three featured projects, engineering notes and contact details.
 - [All projects](https://aamir404tech.vercel.app/work.html): Complete archive with public demo, source and repository links.
 
@@ -30,11 +32,14 @@ Aamir founded 404 Tech while studying computer science at the University of Engi
 - [BITE](https://aamir404tech.vercel.app/projects/bite-whatsapp-ordering.html): How Aamir Iqbal built a conversational ordering experience for BITE, covering menus, item customization, size confirmation and delivery requests in WhatsApp.
 - [HomeFLY](https://aamir404tech.vercel.app/projects/homefly-delivery.html): HomeFLY is an iPhone food delivery app for Swat. Aamir Iqbal shares the product flow and launch collaboration with Aimal Shah, with App Store evidence.
 - [Keeping AI recommendations inside the catalog](https://aamir404tech.vercel.app/notes/woocommerce-ai-product-search.html): A code walkthrough of ShopAsk AI’s WooCommerce product search: catalog indexing, hybrid retrieval, allowed product IDs, live product cards and trade-offs.
+- [How to design a WhatsApp ordering system for a restaurant](https://aamir404tech.vercel.app/blog/whatsapp-ordering-system-restaurants.html): Follow a real example from the BITE demo to design a WhatsApp ordering system for a restaurant, from a Roman Urdu request to a confirmed kitchen ticket.
+- [How to storyboard a SaaS product demo video](https://aamir404tech.vercel.app/blog/saas-product-demo-video.html): Plan a short SaaS product demo video with a timed Klyro storyboard, a screen recording and motion graphics comparison, and a practical review checklist.
+- [How to speed up a video portfolio website](https://aamir404tech.vercel.app/blog/video-portfolio-performance.html): See how a portfolio of 32 MP4 files loads with zero initial video requests. Follow the poster, playback, mobile sizing and browser checks I used on this site.
 
 ## Engineering notes
 
 - [Engineering notes](https://aamir404tech.vercel.app/#notes): Architecture, interfaces, AI, performance, maintenance, the TypeScript stack and collaboration.
-- [RSS feed](https://aamir404tech.vercel.app/feed.xml): The technical article and seven notes, with text and permanent links.
+- [RSS feed](https://aamir404tech.vercel.app/feed.xml): Articles and engineering notes with text and permanent links.
 
 ## Contact and identity
 

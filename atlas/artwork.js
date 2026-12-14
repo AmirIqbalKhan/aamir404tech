@@ -42,7 +42,8 @@ export async function makeArtwork(project, index) {
   ctx.fillRect(26, 405, split - 52, 2);
 
   const img = new Image();
-  img.src = cover ? "/portfolio/" + cover : project.image;
+  const thumbnail = project.thumbnail || project.image;
+  img.src = cover ? "/portfolio/" + cover : thumbnail;
   try {
     await img.decode();
     const width = canvas.width - split;

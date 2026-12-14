@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="en" data-motion>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="page-type" content="service" />
+    <meta name="site-kind" content="other" />
+    <meta name="theme-color" content="#f7f5ee" />
+    <meta name="author" content="Aamir Iqbal" />
+    <title>WhatsApp Ordering System for Restaurants | Aamir Iqbal</title>
+    <meta name="description" content="Follow a real example from the BITE demo to design a WhatsApp ordering system for a restaurant, from a Roman Urdu request to a confirmed kitchen ticket." />
+    <link rel="canonical" href="https://aamir404tech.vercel.app/blog/whatsapp-ordering-system-restaurants.html" />
+    <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
+    <link
+      rel="alternate"
+      type="application/rss+xml"
+      title="Aamir Iqbal’s engineering notes"
+      href="/feed.xml"
+    />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Aamir Iqbal" />
+    <meta property="og:title" content="WhatsApp Ordering System for Restaurants | Aamir Iqbal" />
+    <meta property="og:description" content="Follow a real example from the BITE demo to design a WhatsApp ordering system for a restaurant, from a Roman Urdu request to a confirmed kitchen ticket." />
+    <meta property="og:url" content="https://aamir404tech.vercel.app/blog/whatsapp-ordering-system-restaurants.html" />
+    <meta property="og:image" content="https://aamir404tech.vercel.app/portfolio/motion/bite.webp" />
+    <meta property="og:image:width" content="864" />
+    <meta property="og:image:height" content="486" />
+    <meta property="og:image:alt" content="BITE’s WhatsApp menu request in a dark chat beside the words One message." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link
+      rel="preload"
+      href="/fonts/bricolage-grotesque.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <style>
+      @media (prefers-reduced-motion: no-preference) {
+        @view-transition { navigation: auto; }
+      }
+    </style>
+    <link rel="stylesheet" href="/styles.css" />
+    <link rel="stylesheet" href="/atlas.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://aamir404tech.vercel.app/#website",
+            "name": "Aamir Iqbal",
+            "url": "https://aamir404tech.vercel.app/",
+            "inLanguage": "en",
+            "publisher": {
+              "@id": "https://aamir404tech.vercel.app/#person"
+            }
+          },
+          {
+            "@type": "Person",
+            "@id": "https://aamir404tech.vercel.app/#person",
+            "name": "Aamir Iqbal",
+            "jobTitle": "Founder and full-stack developer",
+            "url": "https://aamir404tech.vercel.app/",
+            "image": "https://aamir404tech.vercel.app/portfolio/aamir-iqbal.webp",
+            "email": "aamiriqbalkhan001@gmail.com",
+            "sameAs": [
+              "https://github.com/AmirIqbalKhan",
+              "https://www.linkedin.com/in/aamir404tech/"
+            ],
+            "address": {
+              "@type": "PostalAddress",
+              "addressLocality": "Swat District",
+              "addressRegion": "Khyber Pakhtunkhwa",
+              "addressCountry": "PK"
+            },
+            "affiliation": [
+              {
+                "@type": "Organization",
+                "name": "404 Tech"
+              },
+              {
+                "@type": "CollegeOrUniversity",
+                "name": "University of Engineering & Technology Peshawar"
+              }
+            ]
+          },
+          {
+            "@type": "WebPage",
+            "@id": "https://aamir404tech.vercel.app/blog/whatsapp-ordering-system-restaurants.html#webpage",
+            "name": "WhatsApp Ordering System for Restaurants | Aamir Iqbal",
+            "description": "Follow a real example from the BITE demo to design a WhatsApp ordering system for a restaurant, from a Roman Urdu request to a confirmed kitchen ticket.",
+            "url": "https://aamir404tech.vercel.app/blog/whatsapp-ordering-system-restaurants.html",
+            "inLanguage": "en",
+            "isPartOf": {
+              "@id": "https://aamir404tech.vercel.app/#website"
+            },
+            "author": {
+              "@id": "https://aamir404tech.vercel.app/#person"
+            },
+            "dateModified": "2026-12-14",
+            "datePublished": "2026-12-14",
+            "breadcrumb": {
+              "@id": "https://aamir404tech.vercel.app/blog/whatsapp-ordering-system-restaurants.html#breadcrumb"
+            },
+            "mainEntity": {
+              "@id": "https://aamir404tech.vercel.app/blog/whatsapp-ordering-system-restaurants.html#article"
+            }
+          },
+          {
+            "@type": "CreativeWork",
+            "@id": "https://aamir404tech.vercel.app/work.html#bite-project",
+            "name": "BITE",
+            "description": "An AI-powered ordering flow that shares the menu, handles customizations and takes delivery requests in a WhatsApp chat.",
+            "genre": "WhatsApp ordering",
+            "url": "https://aamir404tech.vercel.app/projects/bite-whatsapp-ordering.html",
+            "image": "https://aamir404tech.vercel.app/portfolio/bite.webp",
+            "contributor": {
+              "@id": "https://aamir404tech.vercel.app/#person"
+            },
+            "citation": [
+              "https://www.linkedin.com/feed/update/urn:li:activity:7532939564412276736/"
+            ]
+          },
+          {
+            "@type": "BreadcrumbList",
+            "@id": "https://aamir404tech.vercel.app/blog/whatsapp-ordering-system-restaurants.html#breadcrumb",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Aamir Iqbal",
+                "item": "https://aamir404tech.vercel.app/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Blog",
+                "item": "https://aamir404tech.vercel.app/blog.html"
+              },
+              {
+                "@type": "ListItem",
+                "position": 3,
+                "name": "WhatsApp restaurant orders",
+                "item": "https://aamir404tech.vercel.app/blog/whatsapp-ordering-system-restaurants.html"
+              }
+            ]
+          },
+          {
+            "@type": "BlogPosting",
+            "@id": "https://aamir404tech.vercel.app/blog/whatsapp-ordering-system-restaurants.html#article",
+            "headline": "How to design a WhatsApp ordering system for a restaurant",
+            "description": "Follow a real example from the BITE demo to design a WhatsApp ordering system for a restaurant, from a Roman Urdu request to a confirmed kitchen ticket.",
+            "url": "https://aamir404tech.vercel.app/blog/whatsapp-ordering-system-restaurants.html",
+            "inLanguage": "en",
+            "datePublished": "2026-12-14",
+            "dateModified": "2026-12-14",
+            "author": {
+              "@id": "https://aamir404tech.vercel.app/#person"
+            },
+            "publisher": {
+              "@id": "https://aamir404tech.vercel.app/#person"
+            },
+            "mainEntityOfPage": {
+              "@id": "https://aamir404tech.vercel.app/blog/whatsapp-ordering-system-restaurants.html#webpage"
+            },
+            "about": {
+              "@id": "https://aamir404tech.vercel.app/work.html#bite-project"
+            },
+            "image": "https://aamir404tech.vercel.app/portfolio/motion/bite.webp",
+            "citation": [
+              "https://developers.facebook.com/documentation/business-messaging/whatsapp/catalogs/catalogs-overview",
+              "https://www.postgresql.org/docs/current/ddl-constraints.html#DDL-CONSTRAINTS-UNIQUE-CONSTRAINTS",
+              "https://woocommerce.com/document/managing-orders/order-statuses/"
+            ],
+            "video": {
+              "@id": "https://aamir404tech.vercel.app/blog/whatsapp-ordering-system-restaurants.html#video"
+            }
+          },
+          {
+            "@type": "VideoObject",
+            "@id": "https://aamir404tech.vercel.app/blog/whatsapp-ordering-system-restaurants.html#video",
+            "name": "BITE restaurant ordering on WhatsApp",
+            "description": "A customer orders two burgers and fries in Roman Urdu, reviews the delivery total and confirms. The same ticket appears on the restaurant dashboard.",
+            "duration": "PT40S",
+            "uploadDate": "2026-12-14",
+            "contentUrl": "https://aamir404tech.vercel.app/portfolio/motion/bite.mp4",
+            "thumbnailUrl": "https://aamir404tech.vercel.app/portfolio/motion/bite.webp",
+            "creator": {
+              "@id": "https://aamir404tech.vercel.app/#person"
+            },
+            "isPartOf": {
+              "@id": "https://aamir404tech.vercel.app/blog/whatsapp-ordering-system-restaurants.html#webpage"
+            }
+          }
+        ]
+      }
+    </script>
+    <meta property="og:locale" content="en_PK" />
+    <meta property="og:image:type" content="image/webp" />
+    <meta name="twitter:title" content="WhatsApp Ordering System for Restaurants | Aamir Iqbal" />
+    <meta name="twitter:description" content="Follow a real example from the BITE demo to design a WhatsApp ordering system for a restaurant, from a Roman Urdu request to a confirmed kitchen ticket." />
+    <meta name="twitter:image" content="https://aamir404tech.vercel.app/portfolio/motion/bite.webp" />
+    <meta name="twitter:image:alt" content="BITE’s WhatsApp menu request in a dark chat beside the words One message." />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <link rel="stylesheet" href="/stories.css" />
+    <link rel="preload" as="image" href="/portfolio/motion/bite.webp" fetchpriority="high" />
+    <meta property="article:published_time" content="2026-12-14" />
+    <meta property="article:modified_time" content="2026-12-14" />
+  </head>
+<body id="top" class="story-page article-page">
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="nav">
+      <div class="wrap atlas-header">
+        <a class="atlas-brand" href="/" aria-label="Aamir Iqbal home">ai<span aria-hidden="true"></span></a>
+        <nav class="atlas-nav" aria-label="Main navigation">
+          <a href="/work.html" data-view="index">Projects</a>
+          <a href="/#motion">Motion</a>
+          <a href="/#about" data-view="about">About</a>
+          <a href="/blog.html">Blog</a>
+          <a href="https://github.com/AmirIqbalKhan" rel="me" aria-label="GitHub profile">GitHub <span aria-hidden="true">↗</span></a>
+        </nav>
+        <a class="atlas-contact" href="/#contact" data-view="contact">Start a project <span aria-hidden="true">↗</span></a>
+      </div>
+    </header>
+<main id="main" tabindex="-1">
+  <article>
+    <header class="hero story-hero" data-enter>
+      <div class="wrap">
+        <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Aamir Iqbal</a><span aria-hidden="true">/</span><a href="/blog.html">Blog</a><span aria-hidden="true">/</span><span aria-current="page">WhatsApp restaurant orders</span></nav>
+        <div class="story-heading">
+          <div><p class="label">Restaurant software</p><h1>How to design a WhatsApp ordering system for a restaurant</h1></div>
+          <div class="story-intro"><p class="story-subtitle">Two burgers, one portion of fries and a delivery fee.</p><p>A WhatsApp ordering system for a restaurant needs a menu the manager can edit, a cart the customer can correct and a single ticket the kitchen can trust. Here’s how I’d check each part using one order from my BITE demo.</p><a class="text-link" href="/projects/bite-whatsapp-ordering.html">See the BITE case study <span aria-hidden="true">↗</span></a></div>
+        </div>
+        <div class="story-byline">By <a rel="author" href="/#about">Aamir Iqbal</a><span aria-hidden="true">·</span><time datetime="2026-12-14">14 December 2026</time></div>
+      </div>
+    </header>
+    <div class="wrap story-overview"><figure class="story-visual">
+    <video controls playsinline preload="none" width="1280" height="720"
+      aria-label="BITE restaurant ordering on WhatsApp" poster="/portfolio/motion/bite.webp" src="/portfolio/motion/bite.mp4">
+      <a href="/portfolio/motion/bite.mp4">Watch the film</a>
+    </video>
+    <figcaption>A customer orders two burgers and fries in Roman Urdu, reviews the delivery total and confirms. The same ticket appears on the restaurant dashboard. <a href="/portfolio/motion/bite.mp4">Open MP4 ↗</a></figcaption>
+  </figure><dl class="story-facts"><div><dt>Example</dt><dd>BITE ordering demo</dd></div><div><dt>Language</dt><dd>English and Roman Urdu</dd></div><div><dt>Order total</dt><dd>Rs. 1,850 including delivery</dd></div><div><dt>Looking for the full collection?</dt><dd><a href="/work.html">See all projects ↗</a></dd></div></dl></div>
+    <div class="wrap story-layout">
+      <nav class="story-toc" aria-label="On this page"><p class="label">In this note</p><ol><li><a href="#one-order">What does a complete order look like?</a></li><li><a href="#menu">Start with the menu staff can change</a></li><li><a href="#language">What should the assistant ask next?</a></li><li><a href="#total">Make the total easy to check</a></li><li><a href="#confirm">What happens when CONFIRM arrives twice?</a></li><li><a href="#staff">Give staff a way to take over</a></li><li><a href="#trial">Run a rehearsal before opening for orders</a></li></ol></nav>
+      <div class="story-body"><section id="one-order" aria-labelledby="one-order-heading"><h2 id="one-order-heading">What does a complete order look like?</h2><p>Try giving a kitchen the message “2 zinger aur aik large fries.” A person who reads Roman Urdu will understand the rough order immediately. But which burger should the cook make? Are the fries a side for each burger or a separate portion? Where does the food go? The answers determine what goes on the ticket and what the customer owes.</p>
+      <p>In the <a href="/portfolio/motion/bite.mp4">40-second BITE film</a>, the customer starts with “Menu bhej dein,” a request for the menu. At about 13 seconds the order arrives. By 31 seconds the customer has seen a total and replied with a confirmation. The last few seconds show the staff view. That condensed sequence gives us a practical way to review the design. We can follow the same three items through every screen.</p>
+      <p>Take a sheet of paper and write down the answer you expect before testing a bot. For this example I’d write two Loaded Zingers, one large Plain Fries, delivery, cash on delivery and one open kitchen ticket. If the customer and the kitchen see different quantities, the test has failed even if every sentence in the conversation sounds natural.</p>
+      <p>The prices in this article come from the demo. The checks below are a design and acceptance plan you can adapt to your own restaurant.</p></section>
+<section id="menu" aria-labelledby="menu-heading"><h2 id="menu-heading">Start with the menu staff can change</h2><p>A menu photo is a good way to show someone the food. It’s a difficult place to make a precise edit during a dinner rush. Imagine the large fries sell out while regular fries are still available. A manager should be able to switch off one size without taking the whole item off the menu or calling a developer.</p>
+      <p>Give each sellable choice a stable identifier, a display name, a price and an availability setting. Keep a short list of names customers use in messages. “Fries,” “plain fries” and a local spelling might lead to the same item. “Large” selects a size once the item is clear. If a name could mean two different burgers, offer both names with prices and let the customer choose.</p>
+      <p>There’s a useful edge case in the BITE menu design. One pizza size has no listed price. A missing price could mean the size is unavailable or that someone left a cell empty. Leave that size unavailable until the manager supplies a price. A free item should require a deliberate decision.</p>
+      <p>For a restaurant already using a WhatsApp catalog, review how the entries people browse map to the choices staff sell. Put a sold-out item, two sizes of the same dish and a renamed burger through that mapping. <a href="https://developers.facebook.com/documentation/business-messaging/whatsapp/catalogs/catalogs-overview">Meta’s catalog overview</a> describes the customer-facing product experience.</p></section>
+<section id="language" aria-labelledby="language-heading"><h2 id="language-heading">What should the assistant ask next?</h2><p>Read the example again. The customer gave a quantity for the burgers, another quantity for the fries and a size for the fries. Preserve those details. If the only missing choice is the burger, ask “Loaded Zinger or Classic Crunch?” After the reply, show the basket with both lines. Someone who types “large” once has already done enough work to select that portion.</p>
+      <p>In the film, a size prompt appears after a message that already includes “large.” That is exactly the kind of repetition I’d flag in a review. Remove the extra question when the requested size is available and the match is clear. Keep it when two different items could take the same modifier.</p>
+      <p>Now try “aik se onion hata dein,” meaning remove the onion from one. Two identical burgers become two preparation instructions. Give the kitchen a separate line for the modified burger and leave the second one alone. If the restaurant cannot accommodate that change, pause and offer staff assistance before taking the order.</p>
+      <p>This is where I find a small set of example conversations more revealing than a long list of supported languages. Test “one large fries,” “large fries aik” and a correction sent three messages later. Ask a team member who takes real orders to read the replies out loud. A sentence can be grammatically fine and still sound strange at that counter.</p></section>
+<section id="total" aria-labelledby="total-heading"><h2 id="total-heading">Make the total easy to check</h2><p>The BITE example gives us a reference calculation. Two Loaded Zingers at Rs. 680 each cost Rs. 1,360. A large portion of Plain Fries adds Rs. 390. That gives a food subtotal of Rs. 1,750.</p>
+      <ul>
+        <li><strong>Delivery.</strong> Add the flat Rs. 100 fee once for the order. The customer sees Rs. 1,850.</li>
+        <li><strong>Pickup.</strong> Remove delivery and keep both food lines. The same basket costs Rs. 1,750.</li>
+        <li><strong>One fewer burger.</strong> With delivery selected, one burger and one large fries cost Rs. 1,170 including the fee.</li>
+      </ul>
+      <p>Run all three variations in the same conversation. It catches a surprising number of design mistakes. A fee attached to each line shows up as soon as the customer adds fries. A stale total appears when the customer switches to pickup. A forgotten quantity becomes obvious when a burger disappears from the text and stays on the bill.</p>
+      <p>Calculate the total from the selected menu records and current delivery settings. Store a copy of what you quoted so the restaurant can explain what changed. If a manager changes the fee while a customer is reviewing the order, show the new amount and ask for confirmation again. The customer should be able to see the difference in one glance.</p>
+      <p>I use a similar rule when a shopper asks for a product recommendation. The catalog decides which products and prices are available. The conversation helps someone choose among them. I walk through the implementation in <a href="/notes/woocommerce-ai-product-search.html">my guide to WooCommerce AI product search</a>.</p></section>
+<section id="confirm" aria-labelledby="confirm-heading"><h2 id="confirm-heading">What happens when CONFIRM arrives twice?</h2><p>Picture a busy evening. A customer sends CONFIRM. The restaurant receives the message, creates a ticket and starts sending the receipt. The phone still shows no reply, so the customer sends CONFIRM again. The cook needs one ticket. The customer needs to see that first ticket number.</p>
+      <p>Give each reviewed version of the basket a unique reference. Within one database transaction, check that the quote is still valid, create the order and mark the quote as used. Require each restaurant and quote combination to appear at most once in the order table. A second attempt can return the order that already exists. PostgreSQL explains how to enforce uniqueness across a group of columns in its <a href="https://www.postgresql.org/docs/current/ddl-constraints.html#DDL-CONSTRAINTS-UNIQUE-CONSTRAINTS">guide to unique constraints</a>.</p>
+      <p>There are two different retries worth testing. First deliver the exact same incoming message twice. Then send two new messages containing the same word. A check against message IDs can handle the first case. The reference to the reviewed basket covers the second. A customer ordering the same lunch tomorrow should get a fresh reference and a new ticket.</p>
+      <p>Try interrupting the reply after the order is saved. When the customer asks for the status, the system should be able to retrieve the existing ticket. Keep a failed receipt visible to staff so they can follow up while the kitchen continues preparing the food.</p></section>
+<section id="staff" aria-labelledby="staff-heading"><h2 id="staff-heading">Give staff a way to take over</h2><p>The first screen I’d show the shift manager contains the order number, item quantities, preparation notes, collection method, total, payment status and the next action. The customer’s original message belongs close enough for a quick check. It helps resolve a disagreement about a modifier without searching through an entire inbox.</p>
+      <p>Keep the kitchen’s progress separate from the payment record. In the film, the restaurant accepts the order while the cash payment is still pending. That combination is ordinary for cash on delivery. A rider needs to know how much to collect even after the kitchen marks an order ready. A store connecting this workflow to WooCommerce should check the meanings of its <a href="https://woocommerce.com/document/managing-orders/order-statuses/">order statuses</a> before mapping them to restaurant actions.</p>
+      <p>Give a staff member ownership of the conversation when a customer reports a problem or asks for a change after cooking has started. Pause automatic replies during that exchange. When staff hand the conversation back, keep a short record of the decision and show the customer the revised details. The <a href="/projects/homefly-delivery.html">HomeFLY delivery case study</a> looks at the same need for clarity from the customer’s side of a delivery app.</p></section>
+<section id="trial" aria-labelledby="trial-heading"><h2 id="trial-heading">Run a rehearsal before opening for orders</h2><p>Use a test menu and have three people play the customer, cashier and cook. Give the customer the first message and let them make one unexpected change. Ask the cashier to change an availability setting halfway through. Give the cook only the final ticket and ask what they would prepare.</p>
+      <ol>
+        <li>Repeat the original order in English and Roman Urdu. Compare quantities, size, fee and total.</li>
+        <li>Switch between pickup and delivery twice. Check the address prompt and the fee each time.</li>
+        <li>Sell out the large fries before confirmation. Let the customer choose a replacement or remove the side.</li>
+        <li>Send two confirmations and count the tickets in the kitchen queue.</li>
+        <li>Ask a person to take over. Check who replies and whether the next shift can see the decision.</li>
+      </ol>
+      <p>Record the expected ticket, the actual ticket and the first point where they diverge. If the basket was already wrong at the size question, start there. If the basket was right until checkout, inspect the quote and delivery settings. That short record gives the developer something they can reproduce and the restaurant a concrete way to decide whether the next version is ready for a shift.</p></section></div>
+    </div>
+  </article>
+  <aside class="wrap story-related" aria-label="Related work"><h2>Keep exploring</h2><div><a href="/projects/bite-whatsapp-ordering.html">The BITE ordering experience <span aria-hidden="true">↗</span></a><a href="/blog/saas-product-demo-video.html">Turn a product workflow into a short demo <span aria-hidden="true">↗</span></a></div></aside>
+  <section class="story-contact"><div class="wrap"><p class="label">Work with Aamir</p><h2>Have a similar challenge?</h2><p>Tell me what you’re building and where you need a hand.</p><a class="btn btn--primary" href="mailto:aamiriqbalkhan001@gmail.com?subject=Portfolio%20enquiry%20%E2%80%94%20WhatsApp%20restaurant%20orders">Start a conversation <span aria-hidden="true">↗</span></a></div></section>
+</main>
+<footer class="footer">
+      <div class="wrap footer-inner">
+        <span>© Aamir Iqbal</span>
+        <div>
+          <a class="text-link" href="https://github.com/AmirIqbalKhan"
+            >GitHub <span class="arrow" aria-hidden="true">↗</span></a
+          ><a class="text-link" href="https://www.linkedin.com/in/aamir404tech/"
+            >LinkedIn <span class="arrow" aria-hidden="true">↗</span></a
+          ><a class="text-link" href="#top">Back to top ↑</a>
+        </div>
+      </div>
+    </footer>
+<script type="module" src="/script.js"></script>
+</body>
+</html>

@@ -1,5 +1,9 @@
+import ordering from "./whatsapp-ordering.mjs";
+import storyboard from "./product-demo.mjs";
+import performance from "./video-performance.mjs";
+
 const repo = "https://github.com/AmirIqbalKhan/wc-ai-shopping-assistant/blob/a98f85fe1f6f56b454636077fb75474fb65f8d96";
-export const stories = [
+const originalStories = [
   {
     file: "projects/mp-logistics.html", path: "/projects/mp-logistics.html", projectId: "mp", kind: "case",
     title: "M&P Logistics Website Redesign | Aamir Iqbal",
@@ -15,7 +19,7 @@ export const stories = [
       { id: "motion", title: "Motion with a supporting role", html: `<p>The walkthrough adds subtle animation to the refreshed layout. Motion can help a new screen feel connected, but the practical test is whether someone can still find their next action immediately.</p><p>For this kind of experience, I would review keyboard focus, reduced-motion behavior, text contrast and phone layouts alongside the visual sequence. Those are useful acceptance criteria for a redesign, rather than a substitute for observing actual customers.</p>` },
       { id: "result", title: "The visible result", html: `<p>The published result is a redesign demonstration showing the updated layout, navigation and motion. The linked post documents the work. A conversion or performance uplift has not been published with it.</p><p>For a future evaluation, I would measure completion of a tracking task, findability of service information and time to the contact route. These connect the visual work to the jobs people arrive to do.</p>` },
     ],
-    related: [{path:"/projects/homefly-delivery.html",label:"HomeFLY: a local delivery product"},{path:"/work.html",label:"Explore all projects"}],
+    related: [{path:"/" + storyboard.file,label:storyboard.heading},{path:"/projects/homefly-delivery.html",label:"HomeFLY and local delivery"}],
   },
   {
     file: "projects/bite-whatsapp-ordering.html", path: "/projects/bite-whatsapp-ordering.html", projectId: "bite", kind: "case",
@@ -32,7 +36,7 @@ export const stories = [
       { id:"tradeoffs",title:"Friendly language needs precise state",html:`<p>Consider an illustrative request: “Two burgers, one without onions, and make one large.” A useful ordering system needs to know which customization belongs to which item. Fluency alone does not answer that.</p><p>My engineering approach to evaluating a flow like this is to check the structured order after every clarification. An ambiguous change should trigger a question. Before an order reaches a kitchen, the customer should have a clear chance to check the items and delivery details.</p><p>These are evaluation principles for a conversational ordering product; the public demo is the evidence for BITE’s shown capabilities.</p>` },
       { id:"result",title:"A working direction for restaurant automation",html:`<p>BITE explores how an AI agent can handle a familiar business workflow through messaging. The linked demo is the project’s public proof; no order-volume or sales-uplift figures are attached to it.</p><p>For a production pilot, useful measures would include corrected orders, conversations that need staff help and the share of initiated orders that reach confirmation. Those measures reveal whether the chat is helping the customer complete a task.</p>` },
     ],
-    related:[{path:"/notes/woocommerce-ai-product-search.html",label:"How I constrain AI product recommendations"},{path:"/projects/homefly-delivery.html",label:"HomeFLY: ordering through a mobile app"}],
+    related:[{path:"/" + ordering.file,label:ordering.heading},{path:"/notes/woocommerce-ai-product-search.html",label:"How I constrain AI product recommendations"},{path:"/projects/homefly-delivery.html",label:"HomeFLY and mobile ordering"}],
   },
   {
     file: "projects/homefly-delivery.html", path: "/projects/homefly-delivery.html", projectId: "homefly", kind: "case",
@@ -49,10 +53,11 @@ export const stories = [
       {id:"decisions",title:"Designing around everyday decisions",html:`<p>The screenshot puts restaurant discovery and food categories in the same view. That is useful for two different starting points: someone who knows the kitchen they want and someone deciding what to eat.</p><p>My reading of this flow is that clarity matters at the transition between browsing and committing. Product detail, a reviewable total and a selected address each answer a different source of uncertainty. A good delivery interface keeps those decisions visible without making the customer hold them in memory.</p><p>A useful follow-up review would walk the entire order on a small screen, including unavailable items, an unsupported address and a customer returning to an existing order.</p>`},
       {id:"release",title:"A release, with evidence you can open",html:`<p>HomeFLY is listed on the App Store. Its version history records an initial release and a later update addressing login and interface issues. These provide a concrete release trail beyond a portfolio mockup.</p><p>The store listing and launch post are the available evidence here. Downloads, retention and completed-order figures have not been published in this case study.</p>`},
     ],
-    related:[{path:"/projects/bite-whatsapp-ordering.html",label:"BITE: another interface for food ordering"},{path:"/work.html#taleemx",label:"TaleemX: a connected web and mobile product"}],
+    related:[{path:"/projects/bite-whatsapp-ordering.html",label:"BITE and conversational food ordering"},{path:"/" + ordering.file,label:ordering.heading},{path:"/work.html#taleemx",label:"TaleemX for schools"}],
   },
   {
     file:"notes/woocommerce-ai-product-search.html",path:"/notes/woocommerce-ai-product-search.html",projectId:"shopask",kind:"article",
+    shortTitle: "WooCommerce product search",
     title:"Grounded WooCommerce AI Product Search | Aamir Iqbal",
     description:"A code walkthrough of ShopAsk AI’s WooCommerce product search: catalog indexing, hybrid retrieval, allowed product IDs, live product cards and trade-offs.",
     heading:"Keeping AI recommendations inside the catalog",eyebrow:"Engineering note · WordPress & AI",subtitle:"A code walkthrough of the WooCommerce shopping assistant.",
@@ -71,3 +76,34 @@ export const stories = [
     related:[{path:"/work.html#shopask",label:"ShopAsk AI project and product demo"},{path:"/projects/bite-whatsapp-ordering.html",label:"BITE: conversational ordering in WhatsApp"}],
   },
 ];
+
+export const stories = [
+  ...originalStories.map(story => ({ published: "2026-12-02", ...story })),
+  ...[ordering, storyboard, performance].map(story => ({ ...story, path: "/" + story.file })),
+];
+
+export const articles = stories.filter(story => story.kind === "article")
+  .sort((a, b) => b.published.localeCompare(a.published));
+
+export const blog = {
+  file: "blog.html", path: "/blog.html", kind: "blog", published: "2026-12-14",
+  title: "Web Development and Motion Graphics Blog | Aamir Iqbal",
+  heading: "Web development and motion graphics",
+  description: "Read Aamir Iqbal’s practical guides to WhatsApp restaurant ordering, WooCommerce AI search, SaaS demo videos and the performance of a video portfolio.",
+};
+
+export const showreel = {
+  file: "showreel.html", path: "/showreel.html", kind: "reel", published: "2026-12-14",
+  title: "Motion Graphics Showreel and Product Demos | Aamir Iqbal",
+  heading: "Motion graphics showreel",
+  description: "Watch Aamir Iqbal’s 31-second motion graphics showreel featuring Parti Desktop, interface animation and kinetic typography, then explore the individual films.",
+  image: "motion/showreel", width: 864, height: 486,
+  imageAlt: "Aamir Iqbal’s black and red showreel title frame with his portrait.",
+  video: {
+    src: "/portfolio/showreel.mp4", duration: "PT31.33S",
+    name: "Aamir Iqbal’s motion graphics showreel",
+    description: "A 31-second sequence of architectural software, animated interface controls and kinetic type set to instrumental music.",
+  },
+};
+
+export const publications = [...stories, blog, showreel];

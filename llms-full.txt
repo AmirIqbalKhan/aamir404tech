@@ -2,6 +2,8 @@
 
 Source: https://aamir404tech.vercel.app/
 Archive: https://aamir404tech.vercel.app/work.html
+Blog: https://aamir404tech.vercel.app/blog.html
+Showreel: https://aamir404tech.vercel.app/showreel.html
 Language: English
 
 ## Profile
@@ -210,7 +212,7 @@ The published result is a redesign demonstration showing the updated layout, nav
 
 For a future evaluation, I would measure completion of a tracking task, findability of service information and time to the contact route. These connect the visual work to the jobs people arrive to do.
 
-Primary source: https://www.linkedin.com/feed/update/urn:li:activity:7533206917205094400/
+Source: https://www.linkedin.com/feed/update/urn:li:activity:7533206917205094400/
 
 ### BITE
 
@@ -248,7 +250,7 @@ BITE explores how an AI agent can handle a familiar business workflow through me
 
 For a production pilot, useful measures would include corrected orders, conversations that need staff help and the share of initiated orders that reach confirmation. Those measures reveal whether the chat is helping the customer complete a task.
 
-Primary source: https://www.linkedin.com/feed/update/urn:li:activity:7532939564412276736/
+Source: https://www.linkedin.com/feed/update/urn:li:activity:7532939564412276736/
 
 ### HomeFLY
 
@@ -282,7 +284,7 @@ HomeFLY is listed on the App Store. Its version history records an initial relea
 
 The store listing and launch post are the available evidence here. Downloads, retention and completed-order figures have not been published in this case study.
 
-Primary source: https://apps.apple.com/dz/app/homefly-delivery/id6826359914
+Source: https://apps.apple.com/dz/app/homefly-delivery/id6826359914
 
 ### Keeping AI recommendations inside the catalog
 
@@ -340,4 +342,268 @@ For retrieval quality, I would use a small set of real store queries with expect
 
 The lesson is practical: let the model explain a constrained set of choices, and let application code decide which store records can become interactive product cards.
 
-Primary source: https://github.com/AmirIqbalKhan/wc-ai-shopping-assistant
+Source: https://github.com/AmirIqbalKhan/wc-ai-shopping-assistant
+
+### How to design a WhatsApp ordering system for a restaurant
+
+https://aamir404tech.vercel.app/blog/whatsapp-ordering-system-restaurants.html
+
+A WhatsApp ordering system for a restaurant needs a menu the manager can edit, a cart the customer can correct and a single ticket the kitchen can trust. Here’s how I’d check each part using one order from my BITE demo.
+
+What does a complete order look like?
+
+Try giving a kitchen the message “2 zinger aur aik large fries.” A person who reads Roman Urdu will understand the rough order immediately. But which burger should the cook make? Are the fries a side for each burger or a separate portion? Where does the food go? The answers determine what goes on the ticket and what the customer owes.
+
+In the 40-second BITE film, the customer starts with “Menu bhej dein,” a request for the menu. At about 13 seconds the order arrives. By 31 seconds the customer has seen a total and replied with a confirmation. The last few seconds show the staff view. That condensed sequence gives us a practical way to review the design. We can follow the same three items through every screen.
+
+Take a sheet of paper and write down the answer you expect before testing a bot. For this example I’d write two Loaded Zingers, one large Plain Fries, delivery, cash on delivery and one open kitchen ticket. If the customer and the kitchen see different quantities, the test has failed even if every sentence in the conversation sounds natural.
+
+The prices in this article come from the demo. The checks below are a design and acceptance plan you can adapt to your own restaurant.
+
+Start with the menu staff can change
+
+A menu photo is a good way to show someone the food. It’s a difficult place to make a precise edit during a dinner rush. Imagine the large fries sell out while regular fries are still available. A manager should be able to switch off one size without taking the whole item off the menu or calling a developer.
+
+Give each sellable choice a stable identifier, a display name, a price and an availability setting. Keep a short list of names customers use in messages. “Fries,” “plain fries” and a local spelling might lead to the same item. “Large” selects a size once the item is clear. If a name could mean two different burgers, offer both names with prices and let the customer choose.
+
+There’s a useful edge case in the BITE menu design. One pizza size has no listed price. A missing price could mean the size is unavailable or that someone left a cell empty. Leave that size unavailable until the manager supplies a price. A free item should require a deliberate decision.
+
+For a restaurant already using a WhatsApp catalog, review how the entries people browse map to the choices staff sell. Put a sold-out item, two sizes of the same dish and a renamed burger through that mapping. Meta’s catalog overview describes the customer-facing product experience.
+
+What should the assistant ask next?
+
+Read the example again. The customer gave a quantity for the burgers, another quantity for the fries and a size for the fries. Preserve those details. If the only missing choice is the burger, ask “Loaded Zinger or Classic Crunch?” After the reply, show the basket with both lines. Someone who types “large” once has already done enough work to select that portion.
+
+In the film, a size prompt appears after a message that already includes “large.” That is exactly the kind of repetition I’d flag in a review. Remove the extra question when the requested size is available and the match is clear. Keep it when two different items could take the same modifier.
+
+Now try “aik se onion hata dein,” meaning remove the onion from one. Two identical burgers become two preparation instructions. Give the kitchen a separate line for the modified burger and leave the second one alone. If the restaurant cannot accommodate that change, pause and offer staff assistance before taking the order.
+
+This is where I find a small set of example conversations more revealing than a long list of supported languages. Test “one large fries,” “large fries aik” and a correction sent three messages later. Ask a team member who takes real orders to read the replies out loud. A sentence can be grammatically fine and still sound strange at that counter.
+
+Make the total easy to check
+
+The BITE example gives us a reference calculation. Two Loaded Zingers at Rs. 680 each cost Rs. 1,360. A large portion of Plain Fries adds Rs. 390. That gives a food subtotal of Rs. 1,750.
+
+Delivery. Add the flat Rs. 100 fee once for the order. The customer sees Rs. 1,850.
+
+Pickup. Remove delivery and keep both food lines. The same basket costs Rs. 1,750.
+
+One fewer burger. With delivery selected, one burger and one large fries cost Rs. 1,170 including the fee.
+
+Run all three variations in the same conversation. It catches a surprising number of design mistakes. A fee attached to each line shows up as soon as the customer adds fries. A stale total appears when the customer switches to pickup. A forgotten quantity becomes obvious when a burger disappears from the text and stays on the bill.
+
+Calculate the total from the selected menu records and current delivery settings. Store a copy of what you quoted so the restaurant can explain what changed. If a manager changes the fee while a customer is reviewing the order, show the new amount and ask for confirmation again. The customer should be able to see the difference in one glance.
+
+I use a similar rule when a shopper asks for a product recommendation. The catalog decides which products and prices are available. The conversation helps someone choose among them. I walk through the implementation in my guide to WooCommerce AI product search.
+
+What happens when CONFIRM arrives twice?
+
+Picture a busy evening. A customer sends CONFIRM. The restaurant receives the message, creates a ticket and starts sending the receipt. The phone still shows no reply, so the customer sends CONFIRM again. The cook needs one ticket. The customer needs to see that first ticket number.
+
+Give each reviewed version of the basket a unique reference. Within one database transaction, check that the quote is still valid, create the order and mark the quote as used. Require each restaurant and quote combination to appear at most once in the order table. A second attempt can return the order that already exists. PostgreSQL explains how to enforce uniqueness across a group of columns in its guide to unique constraints.
+
+There are two different retries worth testing. First deliver the exact same incoming message twice. Then send two new messages containing the same word. A check against message IDs can handle the first case. The reference to the reviewed basket covers the second. A customer ordering the same lunch tomorrow should get a fresh reference and a new ticket.
+
+Try interrupting the reply after the order is saved. When the customer asks for the status, the system should be able to retrieve the existing ticket. Keep a failed receipt visible to staff so they can follow up while the kitchen continues preparing the food.
+
+Give staff a way to take over
+
+The first screen I’d show the shift manager contains the order number, item quantities, preparation notes, collection method, total, payment status and the next action. The customer’s original message belongs close enough for a quick check. It helps resolve a disagreement about a modifier without searching through an entire inbox.
+
+Keep the kitchen’s progress separate from the payment record. In the film, the restaurant accepts the order while the cash payment is still pending. That combination is ordinary for cash on delivery. A rider needs to know how much to collect even after the kitchen marks an order ready. A store connecting this workflow to WooCommerce should check the meanings of its order statuses before mapping them to restaurant actions.
+
+Give a staff member ownership of the conversation when a customer reports a problem or asks for a change after cooking has started. Pause automatic replies during that exchange. When staff hand the conversation back, keep a short record of the decision and show the customer the revised details. The HomeFLY delivery case study looks at the same need for clarity from the customer’s side of a delivery app.
+
+Run a rehearsal before opening for orders
+
+Use a test menu and have three people play the customer, cashier and cook. Give the customer the first message and let them make one unexpected change. Ask the cashier to change an availability setting halfway through. Give the cook only the final ticket and ask what they would prepare.
+
+Repeat the original order in English and Roman Urdu. Compare quantities, size, fee and total.
+
+Switch between pickup and delivery twice. Check the address prompt and the fee each time.
+
+Sell out the large fries before confirmation. Let the customer choose a replacement or remove the side.
+
+Send two confirmations and count the tickets in the kitchen queue.
+
+Ask a person to take over. Check who replies and whether the next shift can see the decision.
+
+Record the expected ticket, the actual ticket and the first point where they diverge. If the basket was already wrong at the size question, start there. If the basket was right until checkout, inspect the quote and delivery settings. That short record gives the developer something they can reproduce and the restaurant a concrete way to decide whether the next version is ready for a shift.
+
+Source: https://aamir404tech.vercel.app/projects/bite-whatsapp-ordering.html
+
+### How to storyboard a SaaS product demo video
+
+https://aamir404tech.vercel.app/blog/saas-product-demo-video.html
+
+Give your viewer one task, one visible change and enough time to read the result. In my Klyro film, a studio asks for a portfolio, gets three draft pages and changes the color of one. Here’s how the 19.8 seconds fit together.
+
+Which task deserves the screen time?
+
+A founder can spend half a demo explaining what lives in the sidebar. The person watching may have a much smaller question. If I ask this tool to create my studio site, can I still change the result? That question gives a SaaS product demo video a beginning and an ending.
+
+For Klyro, I can show the first answer with a brief and a row of page previews. The second answer needs a specific edit. A change from blue to burgundy is easy to see on a phone. It also keeps the subject of the portfolio in the same place, so the viewer can recognize the page after the change.
+
+Write a sentence that someone could say after watching. For this example I’d choose “I can ask for three draft pages and still edit one of them.” Now try removing a shot. If the sentence still holds and the order of events is clear, you have time to spend elsewhere. In a short film I usually want that time near the end, where somebody has to read a result.
+
+Choose a different question for a different audience. A WordPress administrator might want to see what permission a connection needs. A designer may care about editing the finished page in Elementor. Those questions deserve their own cuts. The viewer who is still deciding whether to try the product can start with the draft and the edit.
+
+Screen recording or motion graphics?
+
+Choose the format by deciding what a viewer needs to verify. A recording preserves the real sequence of clicks, labels and delays. Animation gives you more control over framing and reading time. For an early product conversation, a mix can be useful. I’d use motion to introduce the problem, then hold on a recognizable interface for the action that matters.
+
+How I’d choose the footage for three briefs
+
+Viewer’s question | Format | What to keep visible
+
+Where do I click? | Screen recording | Navigation, cursor and the selected control
+
+What changes? | Motion graphics | The same object before and after the action
+
+Can I use the result? | Edited walkthrough | The actual output, its status and a second action
+
+Each choice has a cost. A full desktop recording shrunk into a social feed can hide a critical label. A polished animation can make a multi-step process look instantaneous. A cut between the two can leave a viewer wondering how the result appeared. Keep a common element in view across that cut, such as the page name, selected portrait or order number.
+
+Make the editing choices clear when speed matters. This Klyro film is a condensed illustration of a workflow. For someone assessing generation time, I’d supply a separate continuous recording with the input, device and elapsed time visible. That gives the buyer a fair way to judge performance.
+
+A shot list for Klyro’s 19.8 seconds
+
+Play the film once with the sound off. Then follow the timing below. I used the English caption track to identify when each piece of information arrives. The times mark the story beats, so they include pauses between lines.
+
+0–4.85 seconds. Establish the scale of the request. A brief can fit into a short sentence. A portfolio contains several pieces of work. The opening contrast gives the viewer a reason to watch the transition between them.
+
+4.85–7.5 seconds. Show the studio’s request. Keep the instruction to save a draft legible. That one word tells a WordPress user what will happen to the site.
+
+7.5–11.28 seconds. Introduce Vela Studio and show the three pages together. A shared visual identity makes them read as one site. Pause long enough to count the pages.
+
+11.28–14.58 seconds. Choose the portrait page and ask for burgundy. Hold the original blue long enough for someone to remember it. Let the viewer finish reading the request before the color changes.
+
+14.58–16.8 seconds. Show the new color and the saved draft. Keep the subject of the portrait in place. This is the part of the film that answers the question about editing.
+
+16.8–19.8 seconds. Name Klyro and describe what it does. Give that line its own moment after the result has registered.
+
+A useful detail in this cut is the time between the request and the result. The color instruction gets about 3.3 seconds. The completed edit gets just over two seconds before the closing frame begins. If someone misses the change in a test viewing, I’d borrow time from the opening and try a longer hold on the finished page.
+
+Keep the product promise precise
+
+“Draft saved” and “Site published” describe very different outcomes. A studio may want to show the draft to a client before anything goes public. For that viewer, the small status label carries as much weight as the large color change. The WordPress page and post settings guide explains the distinction between a draft, a pending review and a published page.
+
+Watch the longer Brief to Site film for a different edit of the same idea. That version gives the named pages, the WordPress draft and the Elementor editing step more space. The short version spends its time on a visible revision. Put the two beside each other and ask which one answers the question your visitor has at that point in the buying process.
+
+The same principle applies to restaurant software. A customer can submit an order before the kitchen accepts it. A ticket can be accepted while cash is still due. In the BITE ordering walkthrough, the total and payment state help explain the handoff. For a restaurant owner, the moment the ticket reaches staff may be the best shot in the whole film.
+
+How do you adapt the film for a phone?
+
+Start by putting the landscape film on an actual phone at the size it will occupy on the page. Look for the smallest word that changes the meaning of the story. In this example I’d check “draft.” If you have to rotate the phone or zoom in to read it, the edit needs a closer view.
+
+For a portrait cut, lay out the brief above the selected page, then give the page most of the frame during the edit. A row of three previews can become a short stack with the active page at the front. Keep the color change in the same area of the screen. A viewer following the portrait should spend very little time hunting for it after each transition.
+
+Check the bottom of the frame with controls turned on and captions visible. A line that sits nicely against the edge in the editing tool may disappear under a playback bar. If the final status matters, give it a stable position with enough clearance. For a wider look at planning captions, transcripts and descriptions during production, see the W3C media accessibility planning guide.
+
+You can see how the composition changes across formats in the motion graphics gallery. Open Moeen Ahmad’s reel and switch to Landscape, or try the square and vertical cuts of BITE. Look at the amount of screen each interface gets and how much surrounding type fits comfortably.
+
+How to review a rough cut without editing software
+
+Before animating the sequence, make a slide for each of the six beats above. Use the starting frame, the request and the final page from the product. Put the proposed length in the speaker notes. Play the slides with timed transitions, and resist the urge to narrate while a colleague watches. The moment you feel you need to explain something is worth writing down.
+
+On the second pass, cover the headings. Can your reviewer identify which of the three pages received the edit? If they point to the wrong page, try moving the selected page to the center a beat earlier. If they identify the page but miss the change, leave the old color visible for longer. Change one thing between reviews so you know which decision helped. You can do this with six stills before spending time on easing curves, sound effects or a final render.
+
+A brief you can hand to an editor
+
+I’d send the editor one paragraph before sharing a folder of assets. For this film it would read, “Show a small studio asking for a draft portfolio. Reveal three pages together. Pick the portrait page and change its blue background to burgundy. End on the saved draft. The viewer should know they can revise the result.”
+
+Attach the real start screen, the exact request, the finished state and the words the product uses for success. Supply a clean demo account or a recording with sample content. Mark any time jumps and name the person who can verify the interface. If the product is still in development, label the concept clearly in the brief and on the page where it will appear.
+
+For the review, give a colleague one silent viewing and ask three questions. What did the studio ask for? What changed after the pages appeared? Is the site live? Write down the answers before explaining anything. If they remember the color and miss the draft, make the status easier to read. If they remember the pages and miss the request, simplify the opening.
+
+Finally, review the film in its destination. A poster, a play button and the surrounding headline all shape what someone expects to see. I cover the loading and playback checks in how I built this video portfolio. A storyboard earns its keep when someone can make a decision after watching the finished cut.
+
+Source: https://aamir404tech.vercel.app/work.html#klyro
+
+### How to speed up a video portfolio website
+
+https://aamir404tech.vercel.app/blog/video-portfolio-performance.html
+
+I use a poster and a direct link for each film, then create one player when a visitor picks a video. The collection on this site adds up to about 190 MB. Here’s how to check what a visitor actually downloads.
+
+How much video does the homepage download?
+
+Open the motion graphics gallery on this site. Six films appear first. Expand the collection and you can browse portrait reels, product launches and longer edits. A few films offer alternate cuts inside the player. On a first visit you can do all that browsing before asking the browser for a single frame of MP4 video.
+
+I checked the files in the December 14 portfolio release and recorded requests in Chrome. The numbers below use decimal units. They answer two different planning questions. How much media do I have to host? How much of it does a person need to compare the films?
+
+File sizes in the first gallery release
+
+Files | Count | Combined size
+
+Video files | 32 | 190.33 MB
+
+All poster images | 24 | 981.6 KB
+
+First six posters | 6 | 250.5 KB
+
+The last row is part of the second row. The first six images together weigh about a quarter of the full set of posters. A browser may request some images before they enter the viewport, so you should measure the actual transfer separately. Fonts, page markup, JavaScript and the interactive globe also use bandwidth.
+
+In a fresh Chrome visit at mobile and desktop widths, I observed zero requests ending in .mp4 before playback. That is the result I can verify. Treating all 190 MB as a saving would assume that an earlier version eagerly fetched every video. I have no such measurement. The practical result is simpler. Someone who only wants to read a case study can get there without fetching the films.
+
+Start with a useful still and a real link
+
+A visitor comparing projects needs a title, a clue about the work and an idea of the time commitment. I use a frame from the actual film, with its length tucked into the lower corner. The image and the title share a single link. The link has a real MP4 destination, so it still works when a script fails or the visitor opens it in another tab.
+
+Choose a frame that distinguishes this film from its neighbors. The Apple Pay concept shows a spread of colorful cards. HomeFLY shows a meal and oversized type. Klyro shows a design changing on screen. Three opening frames with small logos on black would make that row much harder to scan.
+
+Set the width and height on the poster so the browser can reserve space while the image loads. Give portrait films a portrait frame. Use native lazy loading for images lower down the page, and let the main image at the top of a page load promptly. On a gallery with many similar cards, stable image dimensions also help a visitor keep their place while scrolling.
+
+If the adjacent title already describes the link, an empty image alternative can keep a screen reader from repeating it. If the still tells part of the story, put that information into a description or caption. The Klyro storyboard breakdown is an example where the color and state of the interface matter to the explanation.
+
+When should the browser get a video URL?
+
+On the gallery page, the URL lives on an ordinary anchor until the visitor chooses a film. The click handler creates a video element, enables native controls, sets inline playback and assigns the selected source. I let the browser handle seeking, volume and fullscreen. When there’s a caption file, it travels with that cut.
+
+A person who follows a shared link straight to a player may need to press play. That’s why I leave controls visible even when the page tries to start playback. If the browser cannot play a file, the visitor gets a direct link. The implementation is short enough to read in the gallery player source.
+
+On a page dedicated to one film, I take a different approach. The showreel page puts the player in the initial HTML with a poster, native controls and preload="none". The visitor arrived to watch that specific film. They should be able to find and operate it even with JavaScript disabled.
+
+Preload is a hint to the browser. Check the network panel on the devices you support, especially if you also set autoplay. The MDN video element reference covers how those attributes interact. The web.dev guide to lazy loading video explains the difference between a user-initiated player and an autoplaying clip.
+
+Check the first seconds and the middle of the file
+
+Once somebody presses play, the priority changes. Now the first frame should arrive quickly. The primary Klyro film in this collection is about 2 MB. My personal showreel is about 9.5 MB. Those differences matter on a slower connection, particularly when someone is comparing several clips in a row.
+
+For an MP4, I check where the file keeps the information the player needs to find its tracks. The web exports here have the moov box before the media data. FFmpeg’s +faststart option can move that information to the front of a conventional MP4. This rearranges the file so a player can read the index early. Compression quality and frame size are separate decisions. See the FFmpeg MP4 documentation.
+
+Then I check the hosted version. Ask for a small range of bytes and inspect the response. I requested bytes 0 through 31 from each of the 32 deployed files. The server returned partial content and a matching range for all 32. That check tells me the host can serve a slice of each file. To test the experience, I still drag the playhead near the end while the clip is loading and watch how the player recovers.
+
+A useful debugging clue is a server that always sends the entire file after a request for a small part. Check the response status, the content range and the actual bytes transferred. MDN’s range request guide includes an example response you can compare with your own.
+
+Leave room for the controls on a phone
+
+One of the easiest mistakes to miss showed up in the BITE project. The player offers the original, a square export and two vertical edits. The four links fit in a single row on a wide screen. On a narrower phone they wrap. In an early layout, that extra row pushed the links for the next and previous films below the visible area.
+
+The fix was to let the title, version links and navigation take the space they need. The video uses the remaining height and keeps its original proportions. I checked the portrait player at 320 and 390 pixels wide, then turned the viewport sideways. It’s worth trying a film with the longest title and the most versions before approving the layout.
+
+Closing a video deserves its own test. Scroll well down the gallery, choose a portrait film, switch to a landscape cut and use the browser’s Back button. The player should stop, release the selected source and return keyboard focus to the card you picked. If the page jumps back to the gallery heading, the visitor has to search for that card all over again.
+
+Turn the download rule into a browser test
+
+The check I care about runs before anyone chooses a film. In Playwright I attach a request listener before visiting the homepage. The listener puts each MP4 path in a set. I open the gallery, expand the hidden rows and expect the set to be empty. At this point a single request counts as a failure, even if it only fetched a few bytes of metadata.
+
+Next I choose Moeen Ahmad’s portrait reel and switch to the landscape version. I expect exactly those two paths. Checking the video’s intrinsic width and height tells me the new file decoded. Checking that the playback time advances tells me the player actually started. Checking the URL alone would miss a stalled player.
+
+You can inspect the browser test in the portfolio repository. Adapt the listener to your delivery setup. If you use a streaming service, the first request might be a manifest followed by smaller segments with different file extensions. Filter by the media host or the known stream paths. Before trusting the result, start a film on purpose and check that the test actually sees a request.
+
+A five-minute test for the next release
+
+Open the site in a fresh browser context. Record requests before touching the gallery. Check for MP4 requests and other media formats your site uses.
+
+Expand the gallery and scroll to the last row. Confirm that every poster loads, including those that began inside a collapsed section.
+
+Choose a single film. Look at the distinct media URLs requested. Several requests for ranges of the same file can be normal.
+
+Switch cuts halfway through. Listen for overlapping audio and check that the player follows the new aspect ratio. Turn on captions where available.
+
+Close the player with Escape, reopen it and use Back. Check focus, scroll position and whether playback has stopped. Try a direct link with JavaScript turned off.
+
+Keep a record of file sizes alongside those checks. If a new release adds another 30 MB of films and the initial page still requests zero MP4 files, the next place I’d look is the poster grid. One oversized still repeated across many new cards can become the most expensive part of browsing. The network log gives you a specific file to investigate.
+
+Source: https://aamir404tech.vercel.app/#motion

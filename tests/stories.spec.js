@@ -35,9 +35,17 @@ test("featured projects reach their stories and the article works without JavaSc
   await page.getByRole("link",{name:"M&P Logistics",exact:true}).click();
   await expect(page).toHaveURL(/projects\/mp-logistics\.html$/);
   await page.getByRole("link",{name:"Aamir Iqbal home"}).click();
-  await page.locator(".featured-note").click();
+  await page.locator('.featured-note[href="/notes/woocommerce-ai-product-search.html"]').click();
   await expect(page).toHaveURL(/notes\/woocommerce-ai-product-search\.html$/);
   await expect(page.locator(".story-body")).toContainText("allowed-ID map");
+  await page.locator('.nav a[href="/blog.html"]').click();
+  await expect(page.locator(".post-preview")).toHaveCount(4);
+  await page.locator('.post-preview[href="/blog/saas-product-demo-video.html"]').click();
+  await expect(page.locator("video[controls]")).toHaveAttribute("src", "/portfolio/motion/klyro-one-brief.mp4");
+  await page.getByRole("link",{name:"Aamir Iqbal home"}).click();
+  await page.getByRole("link",{name:"Play showreel, 31 seconds"}).click();
+  await expect(page).toHaveURL(/showreel\.html$/);
+  await expect(page.locator("video[controls]")).toHaveAttribute("src", "/portfolio/showreel.mp4");
   await context.close();
 });
 for (const [path] of pages) {

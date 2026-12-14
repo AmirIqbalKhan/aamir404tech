@@ -451,6 +451,10 @@ h1, h2, h3, .bio-lead { font-variation-settings: "opsz" 32; }
   border-bottom: 1px solid var(--rule);
 }
 .films .btn { cursor: pointer; font-weight: 650; }
+.films .section-head { padding-bottom: 18px; }
+.film-intro { max-width: 64ch; font-size: clamp(1.08rem, 1.45vw, 1.35rem); margin-bottom: 36px; }
+.film-intro a { text-underline-offset: 3px; }
+.film-intro a:hover { color: var(--accent); }
 .film-grid {
   display: grid;
   grid-template-columns: repeat(6, minmax(0, 1fr));

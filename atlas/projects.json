@@ -5,6 +5,7 @@
     "category": "Desktop BIM studio",
     "description": "Architects can use Codex to edit a building model, inspect it in 3D and export drawings and IFC files from the same model.",
     "image": "/portfolio/parti-desktop.webp",
+    "thumbnail": "/portfolio/parti-desktop-480.webp",
     "alt": "Parti’s project desk with a courtyard house elevation and controls to create, open or import a project.",
     "links": [
       {
@@ -19,6 +20,7 @@
     "category": "WordPress connector",
     "description": "Klyro connects Codex or Claude Desktop to WordPress. Describe a site in a brief, then review the draft pages and edit their layouts in Elementor.",
     "image": "/portfolio/klyro.webp",
+    "thumbnail": "/portfolio/klyro-480.webp",
     "alt": "Klyro’s Mac app with a WordPress site address and Codex selected as the assistant.",
     "links": [
       {
@@ -109,6 +111,7 @@
     "category": "WooCommerce plugin",
     "description": "A plugin that searches a store’s WooCommerce catalog in response to plain-language questions and recommends products from that catalog.",
     "image": "/portfolio/shopask.webp",
+    "thumbnail": "/portfolio/shopask-480.webp",
     "alt": "The ShopAsk AI product website.",
     "links": [
       {
@@ -131,6 +134,7 @@
     "category": "Website management",
     "description": "An admin workflow that lets authorized staff manage site content, upload documents and search records from WhatsApp.",
     "image": "/portfolio/cms.webp",
+    "thumbnail": "/portfolio/cms-480.webp",
     "alt": "A demo conversation with a website management assistant.",
     "links": [
       {
@@ -145,6 +149,7 @@
     "category": "ERP concept",
     "description": "A product concept for bringing finance, inventory, HR and procurement into one system, with AI agents preparing work for human approval.",
     "image": "/portfolio/nexora.webp",
+    "thumbnail": "/portfolio/nexora-480.webp",
     "alt": "Nexora concept presentation with an illustrative business dashboard.",
     "links": [
       {
@@ -159,6 +164,7 @@
     "category": "Ride app concept",
     "description": "An in-development app concept for connecting riders and drivers in Swat.",
     "image": "/portfolio/homedrive.webp",
+    "thumbnail": "/portfolio/homedrive-480.webp",
     "alt": "The HomeDrive announcement with a car on a road in Swat.",
     "links": [
       {
@@ -173,6 +179,7 @@
     "category": "Brand exploration",
     "description": "An AI-assisted visual identity experiment that explores a logo, typography, packaging and branded spaces.",
     "image": "/portfolio/brand.webp",
+    "thumbnail": "/portfolio/brand-480.webp",
     "alt": "The Midnight Koi brand board with its red and black packaging and identity.",
     "links": [
       {

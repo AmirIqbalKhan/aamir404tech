@@ -1,8 +1,9 @@
 import { test, expect } from "@playwright/test";
 import { parse } from "parse5";
+import { articles, publications } from "../content/stories.mjs";
 
 const origin = "https://aamir404tech.vercel.app";
-const routes = ["/", "/work.html", "/projects/mp-logistics.html", "/projects/bite-whatsapp-ordering.html", "/projects/homefly-delivery.html", "/notes/woocommerce-ai-product-search.html"];
+const routes = ["/", "/work.html", ...publications.map(page => page.path)];
 const attr = (node, name) => node.attrs?.find((a) => a.name === name)?.value;
 const all = (node, predicate) => [
   ...(predicate(node) ? [node] : []),
@@ -46,7 +47,17 @@ test("initial HTML connects canonical pages, identity and all archive projects",
     expect(graph.find((n) => n["@type"] === "WebSite").name).toBe("Aamir Iqbal");
     expect(graph.find((n) => n["@type"] === "Person").alumniOf).toBeUndefined();
     const works = graph.filter((n) => n["@type"] === "CreativeWork");
-    expect(works).toHaveLength(path === "/" ? 3 : path === "/work.html" ? 12 : 1);
+    const publication = publications.find(page => page.path === path);
+    const workCount = path === "/" ? 3 : path === "/work.html" ? 12 : Number(!!publication.projectId);
+    expect(works).toHaveLength(workCount);
+    if (publication?.video) {
+      const film = graph.find(entity => entity["@type"] === "VideoObject");
+      const video = first(dom, n => n.tagName === "video");
+      expect(film.contentUrl).toBe(origin + attr(video, "src"));
+      expect(film.thumbnailUrl).toBe(origin + attr(video, "poster"));
+      expect(film.duration).toBe(publication.video.duration);
+      expect(attr(video, "preload")).toBe("none");
+    }
     if (path === "/work.html") {
       const list = graph.find((n) => n["@type"] === "ItemList");
       expect(list.numberOfItems).toBe(works.length);
@@ -59,23 +70,30 @@ test("initial HTML connects canonical pages, identity and all archive projects",
         expect(work.citation.every((url) => /^https:\/\//.test(url))).toBe(true);
       }
     }
-    const lead = first(dom, (n) => n.tagName === "img" && attr(n, "fetchpriority") === "high");
+    const highPriority = all(dom, node => attr(node, "fetchpriority") === "high");
+    expect(highPriority).toHaveLength(1);
+    const lead = highPriority[0];
+    if (publication?.video) expect(attr(lead, "href")).toBe(attr(first(dom, n => n.tagName === "video"), "poster"));
+    else expect(lead.tagName).toBe("img");
     expect(attr(lead, "loading")).not.toBe("lazy");
     expect(attr(lead, "fetchpriority")).toBe("high");
-    expect(all(dom, (n) => n.tagName === "img" && attr(n, "fetchpriority") === "high")).toHaveLength(1);
-    if (path.startsWith("/notes/")) {
-      const article = graph.find((n) => n["@type"] === "TechArticle");
+    if (publication?.kind === "article") {
+      const isBlogPost = path.startsWith("/blog/");
+      const article = graph.find((n) => n["@type"] === (isBlogPost ? "BlogPosting" : "TechArticle"));
+      expect(meta(dom, "article:published_time")).toBe(article.datePublished);
+      expect(article.datePublished).toBe(attr(first(dom, n => n.tagName === "time"), "datetime"));
+      expect(article.image).toBe(meta(dom, "og:image"));
       expect(article.headline).toBe(text(first(dom, n => n.tagName === "h1")));
       expect(article.author["@id"]).toBe(origin + "/#person");
-      expect(article.citation.length).toBeGreaterThan(3);
+      expect(article.citation.length).toBeGreaterThan(isBlogPost ? 0 : 3);
     }
     if (path === "/") {
       expect(meta(dom,"google-site-verification")).toBeTruthy();
       expect(meta(dom,"msvalidate.01")).toBeTruthy();
     }
   }
-  expect(new Set(titles).size).toBe(6);
-  expect(new Set(descriptions).size).toBe(6);
+  expect(new Set(titles).size).toBe(routes.length);
+  expect(new Set(descriptions).size).toBe(routes.length);
 });
 
 test("internal links, project anchors and responsive image candidates resolve", async ({ request }) => {
@@ -120,7 +138,10 @@ test("sitemap and RSS are valid XML with canonical URLs and useful note content"
     return {
       errors: map.getElementsByTagName("parsererror").length + rss.getElementsByTagName("parsererror").length,
       urls: [...map.getElementsByTagName("loc")].map((n) => n.textContent),
-      images: [...map.getElementsByTagNameNS("http://www.google.com/schemas/sitemap-image/1.1", "loc")].map((n) => n.textContent),
+      videos: [...map.getElementsByTagNameNS("http://www.google.com/schemas/sitemap-video/1.1", "content_loc")].map(n => n.textContent),
+      images: [...map.getElementsByTagName("url")].map(entry =>
+        [...entry.getElementsByTagNameNS("http://www.google.com/schemas/sitemap-image/1.1", "loc")]
+          .map(node => node.textContent)),
       notes: [...rss.getElementsByTagName("item")].map((n) => ({
         link: n.querySelector("link").textContent,
         body: n.querySelector("description").textContent,
@@ -129,15 +150,22 @@ test("sitemap and RSS are valid XML with canonical URLs and useful note content"
   }, { sitemap, feed });
   expect(result.errors).toBe(0);
   expect(result.urls).toEqual(routes.map(path=>origin+path));
-  const posters = await page.locator(".film-link img").evaluateAll(images => images.map(img => img.getAttribute("src")));
-  expect(result.images).toHaveLength(20 + posters.length);
-  expect(result.images).toEqual(expect.arrayContaining(posters.map(path => origin + path)));
-  for (const image of new Set(result.images)) expect((await request.get(new URL(image).pathname)).status()).toBe(200);
-  expect(result.notes).toHaveLength(8);
+  expect(result.videos).toEqual([origin + "/portfolio/showreel.mp4"]);
+  for (const [index, path] of routes.entries()) {
+    const dom = parse(await (await request.get(path)).text());
+    const media = all(dom, node => node.tagName === "img" || node.tagName === "video");
+    const images = media.map(node => attr(node, node.tagName === "video" ? "poster" : "src"))
+      .filter(src => src?.startsWith("/portfolio/"));
+    expect(result.images[index], path).toEqual([...new Set(images)].map(src => origin + src));
+  }
+  for (const image of new Set(result.images.flat())) expect((await request.get(new URL(image).pathname)).status()).toBe(200);
+  expect(result.notes).toHaveLength(7 + articles.length);
   for (const note of result.notes) {
     const url = new URL(note.link);
     await page.goto(url.pathname);
-    const content = url.hash ? await page.locator(url.hash).locator(".note-body").textContent() : (await page.locator(".story-body h2, .story-body p, .story-body li").allTextContents()).join(" ");
+    const content = url.hash ? await page.locator(url.hash).locator(".note-body").textContent()
+      : await page.locator(".story-body :is(h2,p,li,caption,tr)").evaluateAll(nodes =>
+        nodes.map(node => node.matches("tr") ? [...node.cells].map(cell => cell.textContent).join(" | ") : node.textContent).join(" "));
     expect(note.body.replace(/\s+/g, " ")).toBe(content.replace(/\s+/g, " ").trim());
   }
 });

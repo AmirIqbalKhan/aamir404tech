@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- Aamir Iqbal: canonical, indexable pages only. -->
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
   <url>
     <loc>https://aamir404tech.vercel.app/</loc>
     <lastmod>2026-12-14</lastmod>
@@ -68,5 +68,40 @@
     <loc>https://aamir404tech.vercel.app/notes/woocommerce-ai-product-search.html</loc>
     <lastmod>2026-12-02</lastmod>
     <image:image><image:loc>https://aamir404tech.vercel.app/portfolio/shopask.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://aamir404tech.vercel.app/blog/whatsapp-ordering-system-restaurants.html</loc>
+    <lastmod>2026-12-14</lastmod>
+    <image:image><image:loc>https://aamir404tech.vercel.app/portfolio/motion/bite.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://aamir404tech.vercel.app/blog/saas-product-demo-video.html</loc>
+    <lastmod>2026-12-14</lastmod>
+    <image:image><image:loc>https://aamir404tech.vercel.app/portfolio/motion/klyro-one-brief.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://aamir404tech.vercel.app/blog/video-portfolio-performance.html</loc>
+    <lastmod>2026-12-14</lastmod>
+    <image:image><image:loc>https://aamir404tech.vercel.app/portfolio/motion/agents-control-room.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://aamir404tech.vercel.app/blog.html</loc>
+    <lastmod>2026-12-14</lastmod>
+    <image:image><image:loc>https://aamir404tech.vercel.app/portfolio/motion/bite.webp</image:loc></image:image>
+    <image:image><image:loc>https://aamir404tech.vercel.app/portfolio/motion/klyro-one-brief.webp</image:loc></image:image>
+    <image:image><image:loc>https://aamir404tech.vercel.app/portfolio/motion/agents-control-room.webp</image:loc></image:image>
+    <image:image><image:loc>https://aamir404tech.vercel.app/portfolio/shopask.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://aamir404tech.vercel.app/showreel.html</loc>
+    <lastmod>2026-12-14</lastmod>
+    <image:image><image:loc>https://aamir404tech.vercel.app/portfolio/motion/showreel.webp</image:loc></image:image>
+    <video:video>
+      <video:thumbnail_loc>https://aamir404tech.vercel.app/portfolio/motion/showreel.webp</video:thumbnail_loc>
+      <video:title>Aamir Iqbal’s motion graphics showreel</video:title>
+      <video:description>A 31-second sequence of architectural software, animated interface controls and kinetic type set to instrumental music.</video:description>
+      <video:content_loc>https://aamir404tech.vercel.app/portfolio/showreel.mp4</video:content_loc>
+      <video:publication_date>2026-12-14</video:publication_date>
+    </video:video>
   </url>
 </urlset>
