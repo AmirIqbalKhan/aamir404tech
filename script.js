@@ -59,3 +59,48 @@ if (copyButton) {
     }, 6500);
   });
 }
+
+const hero = document.querySelector(".hero");
+if (hero) {
+  const entrance = hero.getAnimations({ subtree: true })
+    .filter(animation => animation.effect.getTiming().iterations !== Infinity);
+  Promise.allSettled(entrance.map(animation => animation.finished))
+    .then(() => hero.classList.add("is-entered"));
+}
+
+const reelType = document.querySelector(".reel-type");
+if (reelType) {
+  const label = "PLAY SHOWREEL  ✳  00:31  ✳  ";
+  for (const [index, letter] of Array.from(label).entries()) {
+    const span = document.createElement("span");
+    span.textContent = letter;
+    span.style.setProperty("--letter", (index * 360 / label.length) + "deg");
+    reelType.append(span);
+  }
+}
+
+const portrait = document.querySelector(".portrait");
+if (portrait) {
+  portrait.classList.add("is-developing");
+  const observer = new IntersectionObserver(([entry]) => {
+    if (!entry.isIntersecting) return;
+    portrait.classList.replace("is-developing", "is-done");
+    observer.disconnect();
+  });
+  observer.observe(portrait);
+}
+
+const print = document.querySelector(".print");
+if (print) {
+  const interactive = matchMedia("(pointer: fine) and (prefers-reduced-motion: no-preference)");
+  print.addEventListener("pointermove", (event) => {
+    if (!interactive.matches) return;
+    const rect = print.getBoundingClientRect();
+    print.style.setProperty("--px", ((event.clientX - rect.left) / rect.width - .5) * 20 + "px");
+    print.style.setProperty("--py", ((event.clientY - rect.top) / rect.height - .5) * 20 + "px");
+  });
+  print.addEventListener("pointerleave", () => {
+    print.style.removeProperty("--px");
+    print.style.removeProperty("--py");
+  });
+}

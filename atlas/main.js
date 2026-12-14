@@ -22,7 +22,7 @@ async function start() {
   });
   if (!world) return;
   stage.classList.add("is-live");
-  help.textContent = matchMedia("(pointer: coarse)").matches ? "Swipe to rotate · Tap to open" : "Drag or scroll to rotate · Click to open";
+  help.textContent = matchMedia("(pointer: coarse)").matches ? "Swipe sideways to rotate · Tap to open" : "Drag to rotate · Click to open";
   host.setAttribute("aria-label", "Interactive project globe. Use arrow keys to browse projects and Enter to open.");
   pause.hidden = false;
   let visible = true, previous = 0, lastLabel = "", pointer, tappedProject = null;
@@ -123,9 +123,11 @@ async function start() {
   host.addEventListener("pointerleave", (e) => { if (!pointer) hover(null, e); });
   host.addEventListener("wheel", (e) => {
     if (!available || e.ctrlKey) return;
-    e.preventDefault();
+    const horizontal = Math.abs(e.deltaX) > Math.abs(e.deltaY) || e.shiftKey;
+    if (horizontal) e.preventDefault();
     const unit = e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? host.clientHeight : 1;
-    rotate((e.deltaX + e.deltaY) * unit * 0.00135, e.deltaY * unit * 0.00018);
+    const delta = horizontal ? e.deltaX || e.deltaY : e.deltaY * 0.35;
+    rotate(delta * unit * 0.00135, 0);
     hover(null, e);
   }, { passive: false });
   host.addEventListener("keydown", (e) => {

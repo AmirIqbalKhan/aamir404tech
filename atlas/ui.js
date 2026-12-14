@@ -1,5 +1,6 @@
 import { projects, state } from "./state.js";
 import { edition } from "./artwork.js";
+import { films, showFilm } from "./films.js";
 
 function node(tag, text, className) {
   const element = document.createElement(tag);
@@ -26,6 +27,8 @@ export function createUI(stage) {
   const frame = node("div", "", "atlas-sheet-frame");
   const toolbar = node("div", "", "atlas-sheet-bar");
   const back = link("Project index", prefix + "index", "atlas-back");
+  const filmTitle = node("h2");
+  filmTitle.id = "atlas-panel-title";
   const close = node("button", "Close ×");
   close.type = "button";
   toolbar.append(back, close);
@@ -34,6 +37,15 @@ export function createUI(stage) {
   sheet.append(frame);
   document.body.append(sheet);
   let opener;
+  let openedAt;
+
+  sheet.addEventListener("close", () => {
+    // History traversal can refocus the #motion section after popstate.
+    if (!sheet.open && opener?.matches(".film-link, .reel") && openedAt.url === location.href) {
+      window.scrollTo({ top: openedAt.scroll, behavior: "instant" });
+      opener.focus({ preventScroll: true });
+    }
+  });
 
   function select(index) {
     state.selected = index;
@@ -103,11 +115,14 @@ export function createUI(stage) {
       row.append(a);
       list.append(row);
     });
-    content.append(list, link("Open full archive ↗", "/work.html", "atlas-inline-link"));
+    const links = node("div", "", "atlas-source-links");
+    links.append(link("Open full archive ↗", "/work.html"), link("Motion graphics ↓", "#motion"));
+    content.append(list, links);
   }
   function showAbout() {
     heading("About", "Aamir Iqbal");
     const portrait = document.querySelector(".portrait img").cloneNode();
+    portrait.loading = "eager";
     portrait.className = "atlas-portrait";
     content.append(portrait);
     for (const p of document.querySelectorAll(".bio > p")) content.append(p.cloneNode(true));
@@ -140,7 +155,16 @@ export function createUI(stage) {
   function render() {
     const route = location.hash.startsWith(prefix) ? location.hash.slice(prefix.length) : "";
     const index = projects.findIndex((p) => route === routeFor(p));
-    if (index < 0 && !["index", "about", "contact"].includes(route)) {
+    const film = films.get(route);
+    if (film && sheet.open && sheet.dataset.route === route) return;
+    const video = content.querySelector("video");
+    if (video) {
+      video.pause();
+      video.removeAttribute("src");
+      video.load();
+      video.remove();
+    }
+    if (!film && index < 0 && !["index", "about", "contact"].includes(route)) {
       if (sheet.open) {
         sheet.close();
         document.documentElement.classList.remove("atlas-panel-open");
@@ -153,14 +177,19 @@ export function createUI(stage) {
     state.hover = null;
     tip.hidden = true;
     content.replaceChildren();
-    back.hidden = route === "index";
-    sheet.dataset.view = index >= 0 ? "project" : route;
+    back.hidden = route === "index" || !!film;
+    if (film) toolbar.prepend(filmTitle);
+    else filmTitle.remove();
+    sheet.dataset.route = route;
+    sheet.dataset.view = film ? "reel" : index >= 0 ? "project" : route;
     if (index >= 0) showProject(index);
     else if (route === "index") showIndex();
     else if (route === "about") showAbout();
+    else if (film) showFilm(film, content, filmTitle);
     else showContact();
     if (!sheet.open) {
       opener = document.activeElement instanceof HTMLElement ? document.activeElement : viewport;
+      openedAt = { url: history.state?.returnTo, scroll: window.scrollY };
       document.documentElement.classList.add("atlas-panel-open");
       sheet.showModal();
     }

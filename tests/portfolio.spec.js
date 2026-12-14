@@ -187,3 +187,41 @@ for (const route of ["/", "/work.html"]) {
     ).toEqual([]);
   });
 }
+
+test("the showreel loads on demand and stops when closed", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+  const reel = page.getByRole("link", { name: /Play showreel/ });
+  await expect(page.locator("video")).toHaveCount(0);
+  await reel.click();
+  const video = page.getByRole("dialog").locator("video");
+  await expect.poll(() => video.evaluate((v) => v.currentTime)).toBeGreaterThan(0);
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("dialog")).not.toBeVisible();
+  await expect(page.locator("video[src]")).toHaveCount(0);
+  await expect(reel).toBeFocused();
+});
+
+test("motion gallery loads only the selected cut and restores the gallery on Back", async ({ page }) => {
+  const media = new Set();
+  page.on("request", request => {
+    if (request.url().endsWith(".mp4")) media.add(new URL(request.url()).pathname);
+  });
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/#motion");
+  await page.getByRole("button", { name: /View all .* films/ }).click();
+  await expect(page.locator(".film-link:visible")).toHaveCount(24);
+  expect(media.size).toBe(0);
+  const card = page.locator(".film-link").filter({ hasText: "Moeen Ahmad" });
+  await card.click();
+  const video = page.getByRole("dialog").locator("video");
+  await expect.poll(() => video.evaluate(v => v.videoHeight)).toBe(1280);
+  await page.getByRole("link", { name: /Landscape/ }).click();
+  await expect.poll(() => video.evaluate(v => v.videoWidth)).toBe(1280);
+  await expect.poll(() => video.evaluate(v => v.currentTime)).toBeGreaterThan(0);
+  expect([...media]).toEqual(["/portfolio/motion/moeen-ahmad.mp4", "/portfolio/motion/moeen-ahmad-wide.mp4"]);
+  await page.goBack();
+  await expect(page).toHaveURL(/#motion$/);
+  await expect(page.locator("video")).toHaveCount(0);
+  await expect(card).toBeFocused();
+});

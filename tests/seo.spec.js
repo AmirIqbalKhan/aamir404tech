@@ -103,7 +103,10 @@ test("internal links, project anchors and responsive image candidates resolve", 
       }
     }
   }
-  for (const asset of assets) expect((await request.get(asset)).status(), asset).toBe(200);
+  for (const asset of assets) {
+    const response = asset.endsWith(".mp4") ? await request.head(asset) : await request.get(asset);
+    expect(response.status(), asset).toBe(200);
+  }
 });
 
 test("sitemap and RSS are valid XML with canonical URLs and useful note content", async ({ page, request }) => {
@@ -126,7 +129,9 @@ test("sitemap and RSS are valid XML with canonical URLs and useful note content"
   }, { sitemap, feed });
   expect(result.errors).toBe(0);
   expect(result.urls).toEqual(routes.map(path=>origin+path));
-  expect(result.images).toHaveLength(20);
+  const posters = await page.locator(".film-link img").evaluateAll(images => images.map(img => img.getAttribute("src")));
+  expect(result.images).toHaveLength(20 + posters.length);
+  expect(result.images).toEqual(expect.arrayContaining(posters.map(path => origin + path)));
   for (const image of new Set(result.images)) expect((await request.get(new URL(image).pathname)).status()).toBe(200);
   expect(result.notes).toHaveLength(8);
   for (const note of result.notes) {

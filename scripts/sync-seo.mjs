@@ -5,7 +5,7 @@ import { stories } from "../content/stories.mjs";
 import { renderStories } from "./render-stories.mjs";
 
 // The visible HTML is the source of truth for projects and engineering notes.
-const portfolioUpdated = "2026-12-09";
+const portfolioUpdated = "2026-12-14";
 const storiesUpdated = "2026-12-02";
 const origin = "https://aamir404tech.vercel.app";
 const email = "aamiriqbalkhan001@gmail.com";
@@ -16,7 +16,7 @@ const metadata = {
   "index.html": {
     path: "/",
     title: "Aamir Iqbal | Full-Stack Developer in Swat, Pakistan",
-    description: "Aamir Iqbal builds web apps, mobile products, WordPress plugins and AI workflows in Swat, Pakistan. Explore selected projects and get in touch.",
+    description: "Aamir Iqbal builds web apps, mobile products and AI tools in Swat, Pakistan. Watch his motion graphics and showreels or explore his case studies.",
   },
   "work.html": {
     path: "/work.html",

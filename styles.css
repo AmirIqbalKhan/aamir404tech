@@ -644,9 +644,6 @@ a:focus-visible > .arrow {
   flex: 1;
 }
 @media (prefers-reduced-motion: no-preference) {
-  @view-transition {
-    navigation: auto;
-  }
   ::view-transition-old(root) {
     animation: page-out 180ms ease-in both;
   }
@@ -663,21 +660,6 @@ a:focus-visible > .arrow {
     from {
       opacity: 0;
       transform: translateY(13px);
-    }
-  }
-  .m-enter .featured .project-art {
-    animation: unveil 720ms var(--ease) both;
-  }
-  .m-enter .feature-side .project:first-child .project-art {
-    animation-delay: 120ms;
-  }
-  .m-enter .feature-side .project:last-child .project-art {
-    animation-delay: 210ms;
-  }
-  @keyframes unveil {
-    from {
-      clip-path: inset(0 0 22% 0);
-      opacity: 0.58;
     }
   }
 }

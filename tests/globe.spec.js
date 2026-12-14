@@ -83,7 +83,8 @@ test("tapping a print opens the project without activating a link behind the fin
   try {
     const page = await context.newPage();
     await page.goto("http://127.0.0.1:4188/");
-    await expect(page.locator(".is-live canvas")).toBeVisible();
+    await page.getByRole("link", { name: "Explore work" }).tap();
+    await expect(page.locator(".is-live canvas")).toBeInViewport();
     const box = await page.locator(".atlas-viewport").boundingBox();
     // Tap several latitudes along the central meridian until a print is hit.
     for (const position of [0.48, 0.55, 0.38, 0.67]) {

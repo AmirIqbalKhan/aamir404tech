@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="page-type" content="service" />
     <meta name="site-kind" content="other" />
-    <meta name="theme-color" content="#181616" />
+    <meta name="theme-color" content="#f7f5ee" />
     <meta name="author" content="Aamir Iqbal" />
     <title>HomeFLY Food Delivery App for Swat | Aamir Iqbal</title>
     <meta name="description" content="HomeFLY is an iPhone food delivery app for Swat. Aamir Iqbal shares the product flow and launch collaboration with Aimal Shah, with App Store evidence." />
@@ -42,11 +42,13 @@
       type="font/woff2"
       crossorigin
     />
-    <link rel="stylesheet" href="/assets/motion/motion.css" />
-    <link rel="stylesheet" href="/assets/moments/picture-develops/moment.css" />
+    <style>
+      @media (prefers-reduced-motion: no-preference) {
+        @view-transition { navigation: auto; }
+      }
+    </style>
     <link rel="stylesheet" href="/styles.css" />
     <link rel="stylesheet" href="/atlas.css" />
-    <script src="/entrance.js"></script>
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -168,15 +170,15 @@
 <body id="top" class="story-page case-page">
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="nav">
-      <div class="atlas-header">
+      <div class="wrap atlas-header">
+        <a class="atlas-brand" href="/" aria-label="Aamir Iqbal home">ai<span aria-hidden="true"></span></a>
         <nav class="atlas-nav" aria-label="Main navigation">
           <a href="/work.html" data-view="index">Projects</a>
+          <a href="/#motion">Motion</a>
           <a href="/#about" data-view="about">About</a>
+          <a href="/#notes">Notes</a>
+          <a href="https://github.com/AmirIqbalKhan" rel="me" aria-label="GitHub profile">GitHub <span aria-hidden="true">↗</span></a>
         </nav>
-        <div class="atlas-discipline"><span class="atlas-beacon" aria-hidden="true"></span>Full-stack development</div>
-        <a class="atlas-brand" href="/" aria-label="Aamir Iqbal home">Aamir <em>Iqbal</em></a>
-        <div class="atlas-place">Swat, Pakistan</div>
-        <div class="atlas-social"><a href="https://github.com/AmirIqbalKhan" rel="me" aria-label="GitHub profile">GitHub ↗</a></div>
         <a class="atlas-contact" href="/#contact" data-view="contact">Start a project <span aria-hidden="true">↗</span></a>
       </div>
     </header>
@@ -217,7 +219,6 @@
         </div>
       </div>
     </footer>
-<script type="module" src="/assets/motion/motion.js"></script>
 <script type="module" src="/script.js"></script>
 </body>
 </html>

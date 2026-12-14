@@ -45,7 +45,6 @@ ${header}
   <section class="story-contact"><div class="wrap"><p class="label">Work with Aamir</p><h2>Have a similar challenge?</h2><p>Tell me what you’re building and where you need a hand.</p><a class="btn btn--primary" href="mailto:aamiriqbalkhan001@gmail.com?subject=${encodeURIComponent("Portfolio enquiry — "+(article?"WooCommerce AI":story.heading))}">Start a conversation <span aria-hidden="true">↗</span></a></div></section>
 </main>
 ${footer}
-<script type="module" src="/assets/motion/motion.js"></script>
 <script type="module" src="/script.js"></script>
 </body>
 </html>

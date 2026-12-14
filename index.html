@@ -11,10 +11,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="page-type" content="service" />
     <meta name="site-kind" content="other" />
-    <meta name="theme-color" content="#181616" />
+    <meta name="theme-color" content="#f7f5ee" />
     <meta name="author" content="Aamir Iqbal" />
     <title>Aamir Iqbal | Full-Stack Developer in Swat, Pakistan</title>
-    <meta name="description" content="Aamir Iqbal builds web apps, mobile products, WordPress plugins and AI workflows in Swat, Pakistan. Explore selected projects and get in touch." />
+    <meta name="description" content="Aamir Iqbal builds web apps, mobile products and AI tools in Swat, Pakistan. Watch his motion graphics and showreels or explore his case studies." />
     <link rel="canonical" href="https://aamir404tech.vercel.app/" />
     <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
     <link
@@ -26,7 +26,7 @@
     <meta property="og:type" content="profile" />
     <meta property="og:site_name" content="Aamir Iqbal" />
     <meta property="og:title" content="Aamir Iqbal | Full-Stack Developer in Swat, Pakistan" />
-    <meta property="og:description" content="Aamir Iqbal builds web apps, mobile products, WordPress plugins and AI workflows in Swat, Pakistan. Explore selected projects and get in touch." />
+    <meta property="og:description" content="Aamir Iqbal builds web apps, mobile products and AI tools in Swat, Pakistan. Watch his motion graphics and showreels or explore his case studies." />
     <meta property="og:url" content="https://aamir404tech.vercel.app/" />
     <meta
       property="og:image"
@@ -48,11 +48,13 @@
       type="font/woff2"
       crossorigin
     />
-    <link rel="stylesheet" href="/assets/motion/motion.css" />
-    <link rel="stylesheet" href="/assets/moments/picture-develops/moment.css" />
+    <style>
+      @media (prefers-reduced-motion: no-preference) {
+        @view-transition { navigation: auto; }
+      }
+    </style>
     <link rel="stylesheet" href="/styles.css" />
     <link rel="stylesheet" href="/atlas.css" />
-    <script src="/entrance.js"></script>
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -100,7 +102,7 @@
             "@type": "ProfilePage",
             "@id": "https://aamir404tech.vercel.app/#webpage",
             "name": "Aamir Iqbal | Full-Stack Developer in Swat, Pakistan",
-            "description": "Aamir Iqbal builds web apps, mobile products, WordPress plugins and AI workflows in Swat, Pakistan. Explore selected projects and get in touch.",
+            "description": "Aamir Iqbal builds web apps, mobile products and AI tools in Swat, Pakistan. Watch his motion graphics and showreels or explore his case studies.",
             "url": "https://aamir404tech.vercel.app/",
             "inLanguage": "en",
             "isPartOf": {
@@ -176,7 +178,7 @@
     <meta property="og:locale" content="en_PK" />
     <meta property="og:image:type" content="image/png" />
     <meta name="twitter:title" content="Aamir Iqbal | Full-Stack Developer in Swat, Pakistan" />
-    <meta name="twitter:description" content="Aamir Iqbal builds web apps, mobile products, WordPress plugins and AI workflows in Swat, Pakistan. Explore selected projects and get in touch." />
+    <meta name="twitter:description" content="Aamir Iqbal builds web apps, mobile products and AI tools in Swat, Pakistan. Watch his motion graphics and showreels or explore his case studies." />
     <meta name="twitter:image" content="https://aamir404tech.vercel.app/og-image.png" />
     <meta name="twitter:image:alt" content="Aamir Iqbal, full-stack developer in Swat, Pakistan" />
     <meta name="robots" content="index, follow, max-image-preview:large" />
@@ -186,43 +188,333 @@
   <body id="top">
     <a class="skip-link" href="#main">Skip to content</a>
     <header class="nav">
-      <div class="atlas-header">
+      <div class="wrap atlas-header">
+        <a class="atlas-brand" href="/" aria-label="Aamir Iqbal home">ai<span aria-hidden="true"></span></a>
         <nav class="atlas-nav" aria-label="Main navigation">
           <a href="/work.html" data-view="index">Projects</a>
+          <a href="#motion">Motion</a>
           <a href="#about" data-view="about">About</a>
+          <a href="#notes">Notes</a>
+          <a href="https://github.com/AmirIqbalKhan" rel="me" aria-label="GitHub profile">GitHub <span aria-hidden="true">↗</span></a>
         </nav>
-        <div class="atlas-discipline"><span class="atlas-beacon" aria-hidden="true"></span>Full-stack development</div>
-        <a class="atlas-brand" href="/" aria-label="Aamir Iqbal home">Aamir <em>Iqbal</em></a>
-        <div class="atlas-place">Swat, Pakistan</div>
-        <div class="atlas-social"><a href="https://github.com/AmirIqbalKhan" rel="me" aria-label="GitHub profile">GitHub ↗</a></div>
         <a class="atlas-contact" href="#contact" data-view="contact">Start a project <span aria-hidden="true">↗</span></a>
       </div>
     </header>
     <main id="main" tabindex="-1">
-      <section class="hero atlas-stage" data-enter aria-labelledby="name">
-        <h1 class="visually-hidden" id="name">Aamir Iqbal</h1>
-        <div class="atlas-viewport" tabindex="0" role="region" aria-label="Interactive project globe" aria-describedby="atlas-help"></div>
-        <div class="atlas-readout" aria-hidden="true">
-          <span>Project globe</span><span data-coordinates></span>
+      <section class="hero introduction wrap" aria-labelledby="name">
+        <div class="intro-copy">
+          <p class="availability"><span aria-hidden="true"></span> Available for work</p>
+          <h1 id="name"><span>Aamir</span> <span>Iqbal<i aria-hidden="true"></i></span></h1>
+          <p class="intro-line">Full-stack developer based in Swat, Pakistan. I create web apps, mobile products, AI tools and motion graphics.</p>
+          <a class="explore" href="#projects">Explore work <span aria-hidden="true">↓</span></a>
         </div>
-        <div class="atlas-hud">
+        <div class="print">
+          <div class="orbit-back" aria-hidden="true"></div>
+          <div class="sun" aria-hidden="true"></div>
+          <div class="cutout">
+            <img src="/portfolio/aamir-iqbal.webp" alt="Aamir Iqbal" width="460" height="460" fetchpriority="high" />
+          </div>
+          <div class="orbit" aria-hidden="true"></div>
+          <div class="burst" aria-hidden="true"></div>
+          <a class="reel" href="/portfolio/showreel.mp4" aria-label="Play showreel, 31 seconds" data-view="reel">
+            <span class="reel-type" aria-hidden="true"></span>
+            <span class="play" aria-hidden="true"></span>
+          </a>
+        </div>
+      </section>
+      <section class="atlas-stage" id="projects" aria-labelledby="atlas-heading">
+        <div class="wrap stage-heading">
+          <h2 id="atlas-heading">Project globe</h2>
+          <div class="atlas-tools">
+            <button type="button" class="atlas-pause" data-pause hidden aria-label="Pause globe rotation" aria-pressed="false"><span aria-hidden="true">Ⅱ</span></button>
+            <a class="atlas-index" href="/work.html" data-view="index"><span aria-hidden="true"></span> Project index</a>
+          </div>
+        </div>
+        <div class="atlas-viewport" tabindex="0" role="region" aria-label="Interactive project globe" aria-describedby="atlas-help"></div>
+        <div class="wrap atlas-hud">
           <a class="atlas-selection" href="/work.html#parti-desktop" data-selected-link>
             <span class="atlas-kicker" data-selected-category>Desktop BIM studio</span>
             <span><span data-selected-name>Parti Desktop</span> <i aria-hidden="true">↗</i></span>
           </a>
           <p class="atlas-help" id="atlas-help">Explore the <a href="/work.html">project index</a></p>
-          <div class="atlas-tools">
-            <a class="atlas-down" href="#work" aria-label="Scroll to featured work">↓</a>
-            <button type="button" class="atlas-pause" data-pause hidden aria-label="Pause globe rotation" aria-pressed="false"><span aria-hidden="true">Ⅱ</span></button>
-            <a class="atlas-index" href="/work.html" data-view="index"><span aria-hidden="true">☷</span> Index</a>
-          </div>
+          <span class="atlas-readout" aria-hidden="true" data-coordinates></span>
         </div>
         <div class="atlas-tip" hidden></div>
+      </section>
+      <section class="films wrap" id="motion" aria-labelledby="films-title">
+        <div class="section-head">
+          <h2 id="films-title">Motion graphics</h2>
+          <button type="button" class="btn" aria-expanded="false" aria-controls="more-films" hidden>View all 24 films ↓</button>
+        </div>
+        <div class="film-grid">
+          <div class="film">
+            <a class="film-link" href="/portfolio/showreel.mp4" data-view="reel">
+              <span class="film-frame">
+                <img src="/portfolio/motion/showreel.webp" width="864" height="486" alt="" loading="lazy" decoding="async" />
+                <span class="film-time"><span class="visually-hidden">Play </span>0:31</span>
+              </span>
+              <span class="film-title">Aamir Iqbal</span>
+              <span class="film-subtitle">Showreel</span>
+            </a>
+          </div>
+          <div class="film">
+            <a class="film-link" href="/portfolio/motion/apple-pay-pakistan.mp4" data-view="film/apple-pay-pakistan">
+              <span class="film-frame">
+                <img src="/portfolio/motion/apple-pay-pakistan.webp" width="864" height="486" alt="" loading="lazy" decoding="async" />
+                <span class="film-time"><span class="visually-hidden">Play </span>0:33</span>
+              </span>
+              <span class="film-title">Apple Pay Pakistan</span>
+              <span class="film-subtitle">Concept</span>
+            </a>
+          </div>
+          <div class="film">
+            <a class="film-link" href="/portfolio/motion/parti.mp4" data-view="film/parti">
+              <span class="film-frame">
+                <img src="/portfolio/motion/parti.webp" width="864" height="486" alt="" loading="lazy" decoding="async" />
+                <span class="film-time"><span class="visually-hidden">Play </span>0:28</span>
+              </span>
+              <span class="film-title">Parti</span>
+              <span class="film-subtitle">Words into walls</span>
+            </a>
+          </div>
+          <div class="film">
+            <a class="film-link" href="/portfolio/motion/room-for-four.mp4" data-view="film/room-for-four">
+              <span class="film-frame">
+                <img src="/portfolio/motion/room-for-four.webp" width="864" height="486" alt="" loading="lazy" decoding="async" />
+                <span class="film-time"><span class="visually-hidden">Play </span>0:45</span>
+              </span>
+              <span class="film-title">HomeFLY</span>
+              <span class="film-subtitle">Room for Four</span>
+            </a>
+          </div>
+          <div class="film">
+            <a class="film-link" href="/portfolio/motion/klyro-one-brief.mp4" data-view="film/klyro-one-brief" data-captions="/portfolio/motion/klyro-one-brief.vtt">
+              <span class="film-frame">
+                <img src="/portfolio/motion/klyro-one-brief.webp" width="864" height="486" alt="" loading="lazy" decoding="async" />
+                <span class="film-time"><span class="visually-hidden">Play </span>0:20</span>
+              </span>
+              <span class="film-title">Klyro</span>
+              <span class="film-subtitle">One Brief</span>
+            </a>
+          </div>
+          <div class="film">
+            <a class="film-link" href="/portfolio/motion/agents-control-room.mp4" data-view="film/agents-control-room">
+              <span class="film-frame">
+                <img src="/portfolio/motion/agents-control-room.webp" width="864" height="486" alt="" loading="lazy" decoding="async" />
+                <span class="film-time"><span class="visually-hidden">Play </span>0:15</span>
+              </span>
+              <span class="film-title">Agents Control Room</span>
+              <span class="film-subtitle">Product film</span>
+            </a>
+            <div class="film-cuts">
+              <a href="/portfolio/motion/agents-loop.mp4" data-view="film/agents-loop">Silent loop · 15s</a>
+            </div>
+          </div>
+        </div>
+        <div class="film-grid" id="more-films">
+          <div class="film film--portrait">
+            <a class="film-link" href="/portfolio/motion/moeen-ahmad.mp4" data-view="film/moeen-ahmad" data-format="portrait">
+              <span class="film-frame">
+                <img src="/portfolio/motion/moeen-ahmad.webp" width="450" height="800" alt="" loading="lazy" decoding="async" />
+                <span class="film-time"><span class="visually-hidden">Play </span>0:30</span>
+              </span>
+              <span class="film-title">Moeen Ahmad</span>
+              <span class="film-subtitle">Showreel</span>
+            </a>
+            <div class="film-cuts">
+              <a href="/portfolio/motion/moeen-ahmad-wide.mp4" data-view="film/moeen-ahmad-wide">Landscape · 30s</a>
+            </div>
+          </div>
+          <div class="film film--portrait">
+            <a class="film-link" href="/portfolio/motion/scalex.mp4" data-view="film/scalex" data-format="portrait">
+              <span class="film-frame">
+                <img src="/portfolio/motion/scalex.webp" width="450" height="800" alt="" loading="lazy" decoding="async" />
+                <span class="film-time"><span class="visually-hidden">Play </span>0:21</span>
+              </span>
+              <span class="film-title">ScaleX</span>
+              <span class="film-subtitle">LaunchPad</span>
+            </a>
+          </div>
+          <div class="film film--portrait">
+            <a class="film-link" href="/portfolio/motion/anas-khan.mp4" data-view="film/anas-khan" data-format="portrait">
+              <span class="film-frame">
+                <img src="/portfolio/motion/anas-khan.webp" width="450" height="800" alt="" loading="lazy" decoding="async" />
+                <span class="film-time"><span class="visually-hidden">Play </span>0:31</span>
+              </span>
+              <span class="film-title">Anas Khan</span>
+              <span class="film-subtitle">Portfolio</span>
+            </a>
+          </div>
+          <div class="film film--portrait">
+            <a class="film-link" href="/portfolio/motion/parti-launch.mp4" data-view="film/parti-launch" data-format="portrait" data-captions="/portfolio/motion/parti-launch.vtt">
+              <span class="film-frame">
+                <img src="/portfolio/motion/parti-launch.webp" width="450" height="800" alt="" loading="lazy" decoding="async" />
+                <span class="film-time"><span class="visually-hidden">Play </span>0:45</span>
+              </span>
+              <span class="film-title">Parti</span>
+              <span class="film-subtitle">Launch film</span>
+            </a>
+          </div>
+          <div class="film film--portrait">
+            <a class="film-link" href="/portfolio/motion/aimal-shah.mp4" data-view="film/aimal-shah" data-format="portrait">
+              <span class="film-frame">
+                <img src="/portfolio/motion/aimal-shah.webp" width="450" height="800" alt="" loading="lazy" decoding="async" />
+                <span class="film-time"><span class="visually-hidden">Play </span>0:36</span>
+              </span>
+              <span class="film-title">Aimal Shah</span>
+              <span class="film-subtitle">Portfolio</span>
+            </a>
+          </div>
+          <div class="film film--portrait">
+            <a class="film-link" href="/portfolio/motion/aimal-shah-reel.mp4" data-view="film/aimal-shah-reel" data-format="portrait">
+              <span class="film-frame">
+                <img src="/portfolio/motion/aimal-shah-reel.webp" width="450" height="800" alt="" loading="lazy" decoding="async" />
+                <span class="film-time"><span class="visually-hidden">Play </span>0:31</span>
+              </span>
+              <span class="film-title">Aimal Shah</span>
+              <span class="film-subtitle">Showreel</span>
+            </a>
+          </div>
+          <div class="film">
+            <a class="film-link" href="/portfolio/motion/zainul-abedeen.mp4" data-view="film/zainul-abedeen">
+              <span class="film-frame">
+                <img src="/portfolio/motion/zainul-abedeen.webp" width="864" height="486" alt="" loading="lazy" decoding="async" />
+                <span class="film-time"><span class="visually-hidden">Play </span>0:30</span>
+              </span>
+              <span class="film-title">Zainul Abedeen</span>
+              <span class="film-subtitle">Showreel</span>
+            </a>
+          </div>
+          <div class="film">
+            <a class="film-link" href="/portfolio/motion/design-venture.mp4" data-view="film/design-venture">
+              <span class="film-frame">
+                <img src="/portfolio/motion/design-venture.webp" width="864" height="486" alt="" loading="lazy" decoding="async" />
+                <span class="film-time"><span class="visually-hidden">Play </span>0:35</span>
+              </span>
+              <span class="film-title">The Design Venture</span>
+              <span class="film-subtitle">Launch film</span>
+            </a>
+          </div>
+          <div class="film">
+            <a class="film-link" href="/portfolio/motion/bite.mp4" data-view="film/bite">
+              <span class="film-frame">
+                <img src="/portfolio/motion/bite.webp" width="864" height="486" alt="" loading="lazy" decoding="async" />
+                <span class="film-time"><span class="visually-hidden">Play </span>0:40</span>
+              </span>
+              <span class="film-title">BITE</span>
+              <span class="film-subtitle">WhatsApp ordering</span>
+            </a>
+            <div class="film-cuts">
+              <a href="/portfolio/motion/bite-square.mp4" data-view="film/bite-square" data-format="square">Square · 30s</a>
+              <a href="/portfolio/motion/bite-vertical.mp4" data-view="film/bite-vertical" data-format="portrait">Vertical · 30s</a>
+              <a href="/portfolio/motion/bite-short.mp4" data-view="film/bite-short" data-format="portrait">Short vertical · 15s</a>
+            </div>
+          </div>
+          <div class="film">
+            <a class="film-link" href="/portfolio/motion/pashtun-traditions.mp4" data-view="film/pashtun-traditions">
+              <span class="film-frame">
+                <img src="/portfolio/motion/pashtun-traditions.webp" width="864" height="486" alt="" loading="lazy" decoding="async" />
+                <span class="film-time"><span class="visually-hidden">Play </span>0:20</span>
+              </span>
+              <span class="film-title">Pashtun Traditions</span>
+              <span class="film-subtitle">Culture</span>
+            </a>
+          </div>
+          <div class="film">
+            <a class="film-link" href="/portfolio/motion/klyro-brief-to-site.mp4" data-view="film/klyro-brief-to-site" data-captions="/portfolio/motion/klyro-brief-to-site.vtt">
+              <span class="film-frame">
+                <img src="/portfolio/motion/klyro-brief-to-site.webp" width="864" height="486" alt="" loading="lazy" decoding="async" />
+                <span class="film-time"><span class="visually-hidden">Play </span>0:29</span>
+              </span>
+              <span class="film-title">Klyro</span>
+              <span class="film-subtitle">Brief to Site</span>
+            </a>
+          </div>
+          <div class="film">
+            <a class="film-link" href="/portfolio/motion/restaurant-cms.mp4" data-view="film/restaurant-cms">
+              <span class="film-frame">
+                <img src="/portfolio/motion/restaurant-cms.webp" width="864" height="486" alt="" loading="lazy" decoding="async" />
+                <span class="film-time"><span class="visually-hidden">Play </span>0:17</span>
+              </span>
+              <span class="film-title">Restaurant CMS</span>
+              <span class="film-subtitle">WhatsApp orders</span>
+            </a>
+            <div class="film-cuts">
+              <a href="/portfolio/motion/restaurant-menu.mp4" data-view="film/restaurant-menu">Menu demo · 23s</a>
+            </div>
+          </div>
+          <div class="film">
+            <a class="film-link" href="/portfolio/motion/fig-ledge-villa.mp4" data-view="film/fig-ledge-villa" data-format="wide">
+              <span class="film-frame">
+                <img src="/portfolio/motion/fig-ledge-villa.webp" width="864" height="540" alt="" loading="lazy" decoding="async" />
+                <span class="film-time"><span class="visually-hidden">Play </span>0:34</span>
+              </span>
+              <span class="film-title">Fig Ledge Villa</span>
+              <span class="film-subtitle">Architectural film</span>
+            </a>
+          </div>
+          <div class="film">
+            <a class="film-link" href="/portfolio/motion/homefly.mp4" data-view="film/homefly">
+              <span class="film-frame">
+                <img src="/portfolio/motion/homefly.webp" width="864" height="486" alt="" loading="lazy" decoding="async" />
+                <span class="film-time"><span class="visually-hidden">Play </span>0:32</span>
+              </span>
+              <span class="film-title">HomeFLY</span>
+              <span class="film-subtitle">Launch film</span>
+            </a>
+          </div>
+          <div class="film">
+            <a class="film-link" href="/portfolio/motion/virelo.mp4" data-view="film/virelo">
+              <span class="film-frame">
+                <img src="/portfolio/motion/virelo.webp" width="864" height="486" alt="" loading="lazy" decoding="async" />
+                <span class="film-time"><span class="visually-hidden">Play </span>0:30</span>
+              </span>
+              <span class="film-title">Virelo 2.0</span>
+              <span class="film-subtitle">Launch film</span>
+            </a>
+          </div>
+          <div class="film">
+            <a class="film-link" href="/portfolio/motion/klyro.mp4" data-view="film/klyro" data-captions="/portfolio/motion/klyro.vtt">
+              <span class="film-frame">
+                <img src="/portfolio/motion/klyro.webp" width="864" height="486" alt="" loading="lazy" decoding="async" />
+                <span class="film-time"><span class="visually-hidden">Play </span>0:32</span>
+              </span>
+              <span class="film-title">Klyro</span>
+              <span class="film-subtitle">Studio launch</span>
+            </a>
+          </div>
+          <div class="film">
+            <a class="film-link" href="/portfolio/motion/zatca.mp4" data-view="film/zatca">
+              <span class="film-frame">
+                <img src="/portfolio/motion/zatca.webp" width="864" height="486" alt="" loading="lazy" decoding="async" />
+                <span class="film-time"><span class="visually-hidden">Play </span>0:36</span>
+              </span>
+              <span class="film-title">ZATCA</span>
+              <span class="film-subtitle">E-invoicing</span>
+            </a>
+            <div class="film-cuts">
+              <a href="/portfolio/motion/zatca-vertical.mp4" data-view="film/zatca-vertical" data-format="portrait">Vertical · 36s</a>
+            </div>
+          </div>
+          <div class="film">
+            <a class="film-link" href="/portfolio/motion/restaurant-ai.mp4" data-view="film/restaurant-ai">
+              <span class="film-frame">
+                <img src="/portfolio/motion/restaurant-ai.webp" width="864" height="486" alt="" loading="lazy" decoding="async" />
+                <span class="film-time"><span class="visually-hidden">Play </span>0:38</span>
+              </span>
+              <span class="film-title">Restaurant AI</span>
+              <span class="film-subtitle">404 Tech</span>
+            </a>
+            <div class="film-cuts">
+              <a href="/portfolio/motion/restaurant-ai-cinematic.mp4" data-view="film/restaurant-ai-cinematic">Cinematic cut · 56s</a>
+            </div>
+          </div>
+        </div>
       </section>
       <section class="featured" id="work" aria-labelledby="work-heading">
         <div class="wrap">
           <div class="section-head">
-            <h2 id="work-heading">Featured work</h2>
+            <h2 id="work-heading">Case studies</h2>
             <a class="btn btn--primary" href="/work.html"
               >See more projects
               <span class="arrow" aria-hidden="true">↗</span></a
@@ -230,7 +522,7 @@
           </div>
           <div class="feature-grid" aria-labelledby="work-heading">
             <article class="project leading" id="mp" aria-labelledby="title-mp">
-              <div class="project-art art-mp">
+              <a class="project-art art-mp" href="/projects/mp-logistics.html" aria-label="Read the M&amp;P Logistics case study">
                 <img
                   src="/portfolio/mp.webp"
                   srcset="/portfolio/mp-400.webp 400w, /portfolio/mp.webp 624w"
@@ -238,10 +530,10 @@
                   width="624"
                   height="360"
                   alt="M&amp;P Logistics website with a red cargo container and the headline Delivering the Future."
-                  fetchpriority="high"
+                  loading="lazy"
                   decoding="async"
                 />
-              </div>
+              </a>
               <div class="project-info">
                 <p class="label project-category">Website redesign</p>
                 <h3 id="title-mp"><a href="/projects/mp-logistics.html">M&amp;P Logistics</a></h3>
@@ -263,15 +555,17 @@
             </article>
             <div class="feature-side">
               <article class="project" id="bite" aria-labelledby="title-bite">
-                <div class="project-art art-bite">
+                <a class="project-art art-bite" href="/projects/bite-whatsapp-ordering.html" aria-label="Read the BITE case study">
                   <img
                     src="/portfolio/bite.webp"
                     width="640"
                     height="360"
-                    alt="Title frame from the BITE WhatsApp ordering demo."
+                    alt=""
+                    loading="lazy"
                     decoding="async"
                   />
-                </div>
+                  <span class="bite-mark" aria-hidden="true">BITE</span>
+                </a>
                 <div class="project-info">
                   <p class="label project-category">WhatsApp ordering</p>
                   <h3 id="title-bite"><a href="/projects/bite-whatsapp-ordering.html">BITE</a></h3>
@@ -296,18 +590,18 @@
                 id="homefly"
                 aria-labelledby="title-homefly"
               >
-                <div class="project-art art-homefly">
+                <a class="project-art art-homefly" href="/projects/homefly-delivery.html" aria-label="Read the HomeFLY case study">
                   <img
                     src="/portfolio/homefly.webp"
-                  srcset="/portfolio/homefly-160.webp 160w, /portfolio/homefly-300.webp 300w, /portfolio/homefly.webp 600w"
-                  sizes="(max-width: 720px) 125px, (max-width: 900px) 100px, 150px"
+                    srcset="/portfolio/homefly-160.webp 160w, /portfolio/homefly-300.webp 300w, /portfolio/homefly.webp 600w"
+                    sizes="(max-width: 720px) 125px, (max-width: 900px) 100px, 150px"
                     width="600"
                     height="1304"
                     alt="The HomeFLY Delivery app showing nearby restaurants and food categories."
                     loading="lazy"
                     decoding="async"
                   />
-                </div>
+                </a>
                 <div class="project-info">
                   <p class="label project-category">iOS app</p>
                   <h3 id="title-homefly"><a href="/projects/homefly-delivery.html">HomeFLY</a></h3>
@@ -332,11 +626,7 @@
       </section>
       <section class="profile" id="about" aria-labelledby="profile-title">
         <div class="wrap profile-grid">
-          <div
-            class="portrait"
-            data-moment="picture-develops"
-            data-moment-opts='{"look":"film"}'
-          >
+          <div class="portrait">
             <img
               loading="lazy"
               width="460"
@@ -346,7 +636,7 @@
             />
           </div>
           <div class="bio">
-            <h2 class="label" id="profile-title">Profile</h2>
+            <h2 class="label" id="profile-title">About me</h2>
             <p class="bio-lead">
               I started building for clients while studying computer science in
               Peshawar.
@@ -618,8 +908,6 @@
         </div>
       </div>
     </footer>
-    <script type="module" src="/assets/motion/motion.js"></script>
-    <script type="module" src="/assets/moments/moments.js"></script>
     <script type="module" src="/atlas/main.js"></script>
     <script type="module" src="/script.js"></script>
   </body>
